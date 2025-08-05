@@ -1,0 +1,3248 @@
+#line 112 "hbclass.ch"
+   DYNAMIC DivertConstructorCall
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DECLARE HBClass  New( cName AS String, OPTIONAL SuperParams ) AS CLASS HBClass  Create() AS Object  Instance() AS Object  AddClsMethod( cName AS String, @MethodName(), nScope AS Numeric, n2 AS Numeric, n3 AS Numeric )  AddDelegate( cName AS String, cDelegate AS String, cObject AS String, nScope AS Numeric, lPersistent AS LOGICAL )  AddMultiClsData( cType AS String, uVal, nScope AS Numeric, aDatas AS Array OF String )  AddMultiData( cType AS String, uVal, nScope AS Numeric, aDatas AS Array OF String, x AS LOGICAL, lPer AS LOGICAL )  AddMethod( cName AS String, @MethodName(), nScope AS Numeric, lPersistent AS LOGICAL )  AddInLine( cName AS String, bBlock AS CodeBlock, nScope AS Numeric, lPersistent AS LOGICAL )  AddVirtual( cName AS String )  ModMethod( cName AS String, @MethodName(), nScope AS Numeric, lPersistent AS LOGICAL )  ModClsMethod( cName AS String, @MethodName(), nScope AS Numeric )  ModInline( cName AS String, bBlock AS CodeBlock, nScope AS Numeric, lPersistent AS LOGICAL )  SetOnError( @MethodName() )
+#line 125 "C:\FWH\\include\FiveWin.ch"
+   EXTERNAL GetProcAdd
+   EXTERNAL TActiveX
+
+
+
+
+
+
+
+
+
+extern errorsys
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+static aFwStack      := {}
+static _fwhtmp_      := nil
+#line 53 "MdiChildFolder2.prg"
+STATIC nRowPos, nColPos, lDrag := .F., lRResize := .F., lBResize := .F.
+STATIC nMdiPos    := 1
+STATIC oVentanaFrame
+
+
+
+_HB_CLASS TMdiChildFolder ; UTILITY FUNCTION TMdiChildFolder(...); static s_oClass ; local oClassInstance ; local nScope ; nScope := 1 ; ( nScope ) ; if s_oClass == NIL ; s_oClass := IIF(.F.,, HBClass():New( "TMdiChildFolder" , {TWindow():classh} ) ) ; ;
+
+   _HB_MEMBER { oWndClient, oControl} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "oWndClient" , "oControl" }, .F., .F. ), )
+   _HB_MEMBER { lKeepMenu} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "lKeepMenu" }, .F., .F. ), )
+   _HB_MEMBER { nMenuInfo} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "nMenuInfo" }, .F., .F. ), )
+   _HB_MEMBER { bPostEnd} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "bPostEnd" }, .F., .F. ), )
+
+   _HB_MEMBER { oBarFolder} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "oBarFolder" }, .F., .F. ), )
+   _HB_MEMBER { oButtonClose} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "oButtonClose" }, .F., .F. ), )
+   _HB_MEMBER { oButtonMaxi} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "oButtonMaxi" }, .F., .F. ), )
+   _HB_MEMBER { oButtonRestore} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "oButtonRestore" }, .F., .F. ), )
+   _HB_MEMBER { oButtonMinimize} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "oButtonMinimize" }, .F., .F. ), )
+   _HB_MEMBER { oBarMdiBts} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "oBarMdiBts" }, .F., .F. ), )
+   _HB_MEMBER { nTopFolderPosition} ; IIF( !.F., s_oClass:AddMultiData(, 0, nScope + IIF( .F., 32, 0 ), { "nTopFolderPosition" }, .F., .F. ), )
+   _HB_MEMBER { nTopGlobalFolderPosition} ; IIF( !.F., s_oClass:AddMultiData(, 0, nScope + IIF( .F., 32, 0 ), { "nTopGlobalFolderPosition" }, .F., .F. ), )
+   _HB_MEMBER { cDirExe} ; IIF( !.F., s_oClass:AddMultiData(, cFILEPATH( GETMODULEFILENAME( GETINSTANCE() ) ), nScope + IIF( .F., 32, 0 ), { "cDirExe" }, .F., .F. ), )
+   _HB_MEMBER { nOldTop} ; IIF( !.F., s_oClass:AddMultiData(, 100, nScope + IIF( .F., 32, 0 ), { "nOldTop" }, .F., .F. ), )
+   _HB_MEMBER { nOldLeft} ; IIF( !.F., s_oClass:AddMultiData(, 100, nScope + IIF( .F., 32, 0 ), { "nOldLeft" }, .F., .F. ), )
+   _HB_MEMBER { nOldWidth} ; IIF( !.F., s_oClass:AddMultiData(, 600, nScope + IIF( .F., 32, 0 ), { "nOldWidth" }, .F., .F. ), )
+   _HB_MEMBER { nOldHeight} ; IIF( !.F., s_oClass:AddMultiData(, 400, nScope + IIF( .F., 32, 0 ), { "nOldHeight" }, .F., .F. ), )
+   _HB_MEMBER { aBotonesFolder} ; IIF( !.F., s_oClass:AddMultiData(, {}, nScope + IIF( .F., 32, 0 ), { "aBotonesFolder" }, .F., .F. ), )
+
+   _HB_MEMBER { bRClick} ; IIF( !.F., s_oClass:AddMultiData(,, nScope + IIF( .F., 32, 0 ), { "bRClick" }, .F., .F. ), )
+
+
+   _HB_MEMBER { LCHILDAUTOSIZE} ; IIF( !.F., s_oClass:AddMultiData(, .T., nScope + IIF( .F., 32, 0 ), { "LCHILDAUTOSIZE" }, .F., .F. ), )
+
+
+
+
+
+   _HB_MEMBER {AS LOGICAL lRegistered} ; IIF( !.F., s_oClass:AddMultiClsData("LOGICAL",, nScope + IIF( .F., 32, 0 ) + 64, { "lRegistered" }, .F. ), )
+
+
+
+
+   _HB_MEMBER New( nTop, nLeft, nBottom, nRight, cTitle, nStyle, oMenu, oWnd, oIcon, lVScroll, nClrText, nClrBack, oCursor, oBrush, lPixel, lHScroll, nHelpId, cBorder, lSysMenu, lCaption, lMin, lMax, nMenuInfo) AS CLASS TMdiChildFolder; IIF( .F., s_oClass:ModMethod( "New", @TMdiChildFolder_New(), nScope + IIF( .T., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "New", @TMdiChildFolder_New(), nScope + IIF( .T., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+   _HB_MEMBER Maximize(); IIF( .F., s_oClass:ModInline( "Maximize", {|Self | Self, ::oWndClient:ChildMaximize( Self ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Maximize", {|Self | Self, ::oWndClient:ChildMaximize( Self ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+   _HB_MEMBER MdiActivate( lOn, hWndAct, hWndDeAct); IIF( .F., s_oClass:ModMethod( "MdiActivate", @TMdiChildFolder_MdiActivate(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "MdiActivate", @TMdiChildFolder_MdiActivate(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+   _HB_MEMBER Restore(); IIF( .F., s_oClass:ModInline( "Restore", {|Self | Self, ::oWndClient:ChildRestore( Self ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Restore", {|Self | Self, ::oWndClient:ChildRestore( Self ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+
+   _HB_MEMBER Activate( cShow, bLClicked, bRClicked, bMoved, bResized, bPainted, bKeyDown, bInit, bUp, bDown, bPgUp, bPgDn, bLeft, bRight, bPgLeft, bPgRight, bValid); IIF( .F., s_oClass:ModMethod( "Activate", @TMdiChildFolder_Activate(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Activate", @TMdiChildFolder_Activate(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+   _HB_MEMBER End(); IIF( .F., s_oClass:ModMethod( "End", @TMdiChildFolder_End(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "End", @TMdiChildFolder_End(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+   _HB_MEMBER Center(); IIF( .F., s_oClass:ModInline( "Center", {|Self | Self, WndCenter( ::hWnd, ::oWndClient:hWnd ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Center", {|Self | Self, WndCenter( ::hWnd, ::oWndClient:hWnd ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+   _HB_MEMBER Copy(); IIF( .F., s_oClass:ModInline( "Copy", {|Self | Self, If( ::oControl <> nil, ::oControl:Copy(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Copy", {|Self | Self, If( ::oControl <> nil, ::oControl:Copy(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+   _HB_MEMBER Cut(); IIF( .F., s_oClass:ModInline( "Cut", {|Self | Self, If( ::oControl <> nil, ::oControl:Cut(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Cut", {|Self | Self, If( ::oControl <> nil, ::oControl:Cut(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER Delete(); IIF( .F., s_oClass:ModInline( "Delete", {|Self | Self, If( ::oControl <> nil, ::oControl:Delete(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Delete", {|Self | Self, If( ::oControl <> nil, ::oControl:Delete(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER Paste(cText); IIF( .F., s_oClass:ModInline( "Paste", {|Self,cText | Self, If( ::oControl <> nil, ::oControl:Paste( cText ), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Paste", {|Self,cText | Self, If( ::oControl <> nil, ::oControl:Paste( cText ), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER Find(cText); IIF( .F., s_oClass:ModInline( "Find", {|Self,cText | Self, If( ::oControl <> nil, ::oControl:Find( cText ), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Find", {|Self,cText | Self, If( ::oControl <> nil, ::oControl:Find( cText ), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER FindNext(); IIF( .F., s_oClass:ModInline( "FindNext", {|Self | Self, If( ::oControl <> nil, ::oControl:FindNext(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "FindNext", {|Self | Self, If( ::oControl <> nil, ::oControl:FindNext(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+   _HB_MEMBER Print( oTarget, nRow, nCol, nScale); IIF( .F., s_oClass:ModMethod( "Print", @TMdiChildFolder_Print(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Print", @TMdiChildFolder_Print(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+
+   _HB_MEMBER GotFocus(); IIF( .F., s_oClass:ModInline( "GotFocus", {|Self | Self, ::TWindow:GotFocus(), ::oWnd:oWndActive := Self }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "GotFocus", {|Self | Self, ::TWindow:GotFocus(), ::oWnd:oWndActive := Self }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+   _HB_MEMBER HandleEvent( nMsg, nWParam, nLParam); IIF( .F., s_oClass:ModMethod( "HandleEvent", @TMdiChildFolder_HandleEvent(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "HandleEvent", @TMdiChildFolder_HandleEvent(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+   _HB_MEMBER Next(); IIF( .F., s_oClass:ModInline( "Next", {|Self | Self, ::oWndClient:ChildNext( Self ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Next", {|Self | Self, ::oWndClient:ChildNext( Self ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+   _HB_MEMBER Prev(); IIF( .F., s_oClass:ModInline( "Prev", {|Self | Self, ::oWndClient:ChildNext( Self, .T. ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Prev", {|Self | Self, ::oWndClient:ChildNext( Self, .T. ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+   _HB_MEMBER KeyDown( nKey, nFlags); IIF( .F., s_oClass:ModMethod( "KeyDown", @TMdiChildFolder_KeyDown(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "KeyDown", @TMdiChildFolder_KeyDown(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER KeyChar( nKey, nFlags); IIF( .F., s_oClass:ModMethod( "KeyChar", @TMdiChildFolder_KeyChar(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "KeyChar", @TMdiChildFolder_KeyChar(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+
+   _HB_MEMBER Properties(); IIF( .F., s_oClass:ModInline( "Properties", {|Self | Self, If( ::oControl <> nil, ::oControl:Properties(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Properties", {|Self | Self, If( ::oControl <> nil, ::oControl:Properties(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER Replace(); IIF( .F., s_oClass:ModInline( "Replace", {|Self | Self, If( ::oControl <> nil, ::oControl:Replace(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "Replace", {|Self | Self, If( ::oControl <> nil, ::oControl:Replace(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER SelectAll(); IIF( .F., s_oClass:ModInline( "SelectAll", {|Self | Self, If( ::oControl <> nil, ::oControl:SelectAll(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "SelectAll", {|Self | Self, If( ::oControl <> nil, ::oControl:SelectAll(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER SetControl(oCtrl); IIF( .F., s_oClass:ModInline( "SetControl", {|Self,oCtrl | Self, ::oClient := ::oControl := oCtrl, ::ReSize() }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "SetControl", {|Self,oCtrl | Self, ::oClient := ::oControl := oCtrl, ::ReSize() }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER SetMenu(oMenu, nMenuInfo); IIF( .F., s_oClass:ModInline( "SetMenu", {|Self,oMenu, nMenuInfo | Self, ::oMenu := oMenu, ::oWnd:SetMenu( oMenu, ::nMenuInfo := nMenuInfo ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "SetMenu", {|Self,oMenu, nMenuInfo | Self, ::oMenu := oMenu, ::oWnd:SetMenu( oMenu, ::nMenuInfo := nMenuInfo ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+   _HB_MEMBER SetFocus(); IIF( .F., s_oClass:ModInline( "SetFocus", {|Self | Self, ::oWnd:oWndClient:ChildActivate( Self ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "SetFocus", {|Self | Self, ::oWnd:oWndClient:ChildActivate( Self ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER ReDo(); IIF( .F., s_oClass:ModInline( "ReDo", {|Self | Self, If( ::oControl <> nil, ::oControl:ReDo(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "ReDo", {|Self | Self, If( ::oControl <> nil, ::oControl:ReDo(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER UnDo(); IIF( .F., s_oClass:ModInline( "UnDo", {|Self | Self, If( ::oControl <> nil, ::oControl:UnDo(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "UnDo", {|Self | Self, If( ::oControl <> nil, ::oControl:UnDo(), ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+   _HB_MEMBER IsZoomed(); IIF( .F., s_oClass:ModInline( "IsZoomed", {|Self | Self, IsZoomed( ::hWnd ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "IsZoomed", {|Self | Self, IsZoomed( ::hWnd ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+   _HB_MEMBER IsIconic(); IIF( .F., s_oClass:ModInline( "IsIconic", {|Self | Self, IsIconic( ::hWnd ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "IsIconic", {|Self | Self, IsIconic( ::hWnd ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+   _HB_MEMBER SetSize(nWidth, nHeight); IIF( .F., s_oClass:ModInline( "SetSize", {|Self,nWidth, nHeight | Self, ( ::Hide(), ::TWindow:SetSize( nWidth, nHeight, .T. ), ::Show() ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddInline( "SetSize", {|Self,nWidth, nHeight | Self, ( ::Hide(), ::TWindow:SetSize( nWidth, nHeight, .T. ), ::Show() ) }, nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ) )
+
+
+
+
+
+
+   _HB_MEMBER Botones_Mdi(); IIF( .F., s_oClass:ModMethod( "Botones_Mdi", @TMdiChildFolder_Botones_Mdi(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Botones_Mdi", @TMdiChildFolder_Botones_Mdi(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Ajusta_botones_mdi(); IIF( .F., s_oClass:ModMethod( "Ajusta_botones_mdi", @TMdiChildFolder_Ajusta_botones_mdi(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Ajusta_botones_mdi", @TMdiChildFolder_Ajusta_botones_mdi(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Movimientos_ventana(); IIF( .F., s_oClass:ModMethod( "Movimientos_ventana", @TMdiChildFolder_Movimientos_ventana(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Movimientos_ventana", @TMdiChildFolder_Movimientos_ventana(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Cambia_mdiframe(); IIF( .F., s_oClass:ModMethod( "Cambia_mdiframe", @TMdiChildFolder_Cambia_mdiframe(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Cambia_mdiframe", @TMdiChildFolder_Cambia_mdiframe(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Se_ha_movido(); IIF( .F., s_oClass:ModMethod( "Se_ha_movido", @TMdiChildFolder_Se_ha_movido(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Se_ha_movido", @TMdiChildFolder_Se_ha_movido(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Ha_cambiado(); IIF( .F., s_oClass:ModMethod( "Ha_cambiado", @TMdiChildFolder_Ha_cambiado(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Ha_cambiado", @TMdiChildFolder_Ha_cambiado(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Paint(); IIF( .F., s_oClass:ModMethod( "Paint", @TMdiChildFolder_Paint(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Paint", @TMdiChildFolder_Paint(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Genera_botones_mdi(); IIF( .F., s_oClass:ModMethod( "Genera_botones_mdi", @TMdiChildFolder_Genera_botones_mdi(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Genera_botones_mdi", @TMdiChildFolder_Genera_botones_mdi(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Borra_boton_todas(); IIF( .F., s_oClass:ModMethod( "Borra_boton_todas", @TMdiChildFolder_Borra_boton_todas(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Borra_boton_todas", @TMdiChildFolder_Borra_boton_todas(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+   _HB_MEMBER GetNewMdiCaption(); IIF( .F., s_oClass:ModMethod( "GetNewMdiCaption", @TMdiChildFolder_GetNewMdiCaption(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "GetNewMdiCaption", @TMdiChildFolder_GetNewMdiCaption(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Mover_ventanas_no_visibles(); IIF( .F., s_oClass:ModMethod( "Mover_ventanas_no_visibles", @TMdiChildFolder_Mover_ventanas_no_visibles(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Mover_ventanas_no_visibles", @TMdiChildFolder_Mover_ventanas_no_visibles(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER MenuFolders(); IIF( .F., s_oClass:ModMethod( "MenuFolders", @TMdiChildFolder_MenuFolders(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "MenuFolders", @TMdiChildFolder_MenuFolders(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER GoToMenu(); IIF( .F., s_oClass:ModMethod( "GoToMenu", @TMdiChildFolder_GoToMenu(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "GoToMenu", @TMdiChildFolder_GoToMenu(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER RESIZE(); IIF( .F., s_oClass:ModMethod( "RESIZE", @TMdiChildFolder_RESIZE(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "RESIZE", @TMdiChildFolder_RESIZE(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+   _HB_MEMBER Crea_Folders(); IIF( .F., s_oClass:ModMethod( "Crea_Folders", @TMdiChildFolder_Crea_Folders(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ), s_oClass:AddMethod( "Crea_Folders", @TMdiChildFolder_Crea_Folders(), nScope + IIF( .F., 16, 0 ) + IIF( .F., 1024, 0 ), .F. ));
+
+; IF .F. ; __clsActive(s_oClass:hClass) ; s_oClass:Refresh() ; ELSE ; s_oClass:Create() ; END ; oClassInstance := __clsInst( s_oClass:hClass ) ; IF __ObjHasMsg( oClassInstance, "InitClass" ); oClassInstance:InitClass( hb_aParams() ) ; END ; ELSE ; oClassInstance := __clsInst( s_oClass:hClass ) ; END ; IF PCount() > 0 ; DIVERT TO (@DivertConstructorCall()) OF s_oClass ; END ; RETURN oClassInstance AS CLASS TMdiChildFolder ;
+
+
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_New( nTop, nLeft, nBottom, nRight, cTitle, nStyle, oMenu, oWnd, oIcon, lVScroll, nClrFore, nClrBack, oCursor, oBrush, lPixel, lHScroll, nHelpId, cBorder, lSysMenu, lCaption, lMin, lMax, nMenuInfo, lUnicode) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+   local lMaximize   := .F.
+
+
+
+
+
+
+
+
+
+   IIF( cTitle == nil, cTitle := "MDI Child Folder " + AllTrim( Str( Len( oWnd:oWndClient:aWnd ) + 1 ) ), ) ; IIF( lVScroll == nil, lVScroll := .F., ); IIF( lHScroll == nil, lHScroll := .F., ); IIF( oWnd == nil, oWnd := GetWndFrame(), ); IIF( nClrFore == nil, nClrFore := oWnd:oWndClient:nClrText, ); IIF( nClrBack == nil, nClrBack := oWnd:oWndClient:nClrPane, ); IIF( nStyle == nil, nStyle := 0, ); IIF( cBorder == nil, cBorder := "SINGLE", ); IIF( lSysMenu == nil, lSysMenu := .T., ); IIF( lCaption == nil, lCaption := .T., ); IIF( lMin == nil, lMin := .T., ); IIF( lMax == nil, lMax := .T., ); IIF( lPixel == nil, lPixel := .F., ); IIF( lUnicode == nil, lUnicode := FW_SetUnicode(), );
+
+
+   ::lUnicode := lUnicode
+
+   if oWnd:lChildAutoSize .AND.  If( Empty( oWnd:oWndClient:aWnd ), IsZoomed( oWnd:hWnd ), IsZoomed( oWnd:oWndClient:GetActive():hWnd ) )
+      lMaximize   := .T.
+   endif
+
+   if nStyle == 0
+
+
+
+
+
+
+
+
+
+      nStyle = nOr( 33554432, 268435456,  If( cBorder == "NONE",   0, 0 ), If( cBorder == "SINGLE", 262144, 0 ), If( lCaption, 12582912, 0 ), If( lSysMenu .AND. lCaption, 524288, 0 ), If( lMin .AND. lCaption, 131072, 0 ), If( lMax .AND. lCaption, 65536, 0 ), If( lVScroll, 2097152, 0 ), If( lHScroll, 1048576, 0 ), If( lMaximize, 16777216, 0 ) )
+   endif
+
+
+   ::nTop       = -400
+   ::nLeft      = -400
+   ::nBottom    = -200
+   ::nRight     = -200
+
+
+
+
+   ::oWndClient = oWnd:oWndClient
+   ::oWnd       = oWnd
+   ::nStyle     = nStyle
+   ::oIcon      = oIcon
+   ::lVisible   = .T.
+   ::aControls  = {}
+   ::nHelpId    = nHelpId
+   ::cCaption   = ::GetNewMdiCaption( cTitle )
+   ::lKeepMenu  = .F.
+   ::nMenuInfo  = nMenuInfo
+   ::oCursor    = oCursor
+   ::SetColor( nClrFore, nClrBack, oBrush )
+
+
+      IIF( ::lRegistered == nil, ::lRegistered := .F., ) ;
+
+
+   if ! ::lRegistered
+      if FW_SetUnicode()
+
+
+         ::lRegistered = RegisterClassW( "TMDICHILD", nOR( 1, 2, 8 ), 0, 0, 0, 0, 0, "", GetMDIChlProc() )
+      else
+
+
+         ::lRegistered = RegisterClass( "TMDICHILD", nOR( 1, 2, 8 ), 0, 0, 0, 0, 0, "", GetMDIChlProc() )
+      endif
+   endif
+
+
+
+   ::hWnd = CreateMdiWindow( "TMDICHILD", cTitle, ::nStyle, ::nTop, ::nLeft, ::nBottom, ::nRight, ::oWndClient:hWnd, GetInstance() )
+
+   ::Link()
+   SetInitItemsChilds()
+
+   if oMenu <> nil
+      oMenu:lMenuBar := .T.
+      ::SetMenu( oMenu, nMenuInfo )
+   endif
+
+   if lVScroll
+      ::oVScroll := TScrollBar():WinNew(,,, (!.F.) .OR. .T., Self,,,,,,,, .F.,, )
+   endif
+   if lHScroll
+      ::oHScroll := TScrollBar():WinNew(,,, (!.T.), Self,,,,,,,, .F.,, )
+   endif
+
+   ::GetFont()
+
+   ::oWndClient:Add( Self )
+
+   SetWndDefault( Self )
+   ::oWnd:oWndActive = Self
+
+   if oIcon <> nil
+      ::SendMsg( 128, 0, oIcon:hIcon )
+   endif
+
+   ::SendMsg( 134, 1 )
+
+
+
+return Self
+
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_Activate( cShow, bLClicked, bRClicked, bMoved, bResized, bPainted, bKeyDown, bInit, bUp, bDown, bPgUp, bPgDn, bLeft, bRight, bPgLeft, bPgRight, bValid) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+   if cShow == nil .AND. ::oWnd:lChildAutoSize .AND. lAnd( ::nStyle, 16777216 )
+      cShow    := "MAXIMIZED"
+   endif
+
+   ::oWndClient:ChildActivate( Self )
+
+
+
+   ::TWindow:Activate( cShow, bLClicked, bRClicked, bMoved, bResized, bPainted, bKeyDown, bInit, bUp, bDown, bPgUp, bPgDn, bLeft, bRight, bPgLeft, bPgRight, bValid )
+
+   ::lVisible := .T.
+
+   If ::oControl <> nil
+      ::oControl:SetFocus()
+   Endif
+
+
+
+
+
+   IF ::oWnd:nStyle <> -2139095040
+      ::Hide()
+      ::oWnd:Hide()
+      MsgStop("Error de tipo de ventana contenedora."+Chr(13)+Chr(10)+"La ventana MDI FRAME debería ser"+Chr(13)+Chr(10)+"nOR( WS_POPUP, WS_BORDER ) ","Aviso de error grave. CLASS MdiChildFolder" )
+      ::oWnd:Destroy()
+   ENDIF
+
+   IF VALTYPE(::oWnd:oMenu)="O"
+      ::oWnd:oMenu:End()
+      ::oWnd:oMenu:=NIL
+   ENDIF
+
+   oVentanaFrame := ::oWnd
+
+   ::SetColor(0, ( 240 + ( 240 * 256 ) + ( 240 * 65536 ) ))
+
+   ::Maximize()
+
+
+   IF ::nTopGlobalFolderPosition <> 0
+      ::nTopFolderPosition := ::nTopGlobalFolderPosition
+   ENDIF
+
+
+
+   ::oBarFolder := TImage():New( ::nTopFolderPosition, 0, 2000, 39,, ::cDirExe+"FONDO_GRIS.jpg", .T., Self,,, .F., .F.,,, .F.,, .T.,, .F., "::oBarFolder" )
+   ::oBarMdiBts := TImage():New( ::nTopFolderPosition, ::nWidth-16-135, 135, 39,, ::cDirExe+"FONDO_GRIS.jpg", .T., Self,,, .F., .F.,,, .F.,, .T.,, .F., "::oBarMdiBts" )
+
+
+
+   ::Botones_mdi()
+
+
+   ::Paint()
+
+
+   ::bRClicked := { |a,b| ::menufolders(,a,b) }
+
+
+   ::Crea_Folders()
+
+
+
+return nil
+
+
+
+UTILITY STATIC function TMdiChildFolder_End() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+   local lEnd  := .F.
+   local hCtrlNext
+
+   if ::bValid == nil .OR. Eval( ::bValid )
+      if ::oMenu <> nil .AND. ! ::lKeepMenu
+         ::oMenu:End()
+      endif
+      ::oWndClient:ChildClose( Self )
+      if ValType( ::bPostEnd ) == "B"
+         Eval( ::bPostEnd )
+      endif
+      lEnd     := .T.
+
+
+      ::Borra_boton_todas()
+      ::paint()
+
+   endif
+
+return lEnd
+
+
+
+UTILITY STATIC function TMdiChildFolder_KeyDown( nKey, nFlags) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+
+
+
+   if nKey == 115 .AND. GetKeyState( 17 )
+      ::SendMsg( 274, 61536 )
+      return 0
+   endif
+
+   if nKey == 117 .AND. GetKeyState( 17 )
+      ::SendMsg( 274, 61504 )
+      return 0
+   endif
+
+return ::TWindow:KeyDown( nKey, nFlags )
+
+
+
+UTILITY STATIC function TMdiChildFolder_KeyChar( nKey, nFlags) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+   if nKey == 27
+
+      return 0
+   endif
+
+return ::TWindow:KeyChar( nKey, nFlags )
+
+
+
+UTILITY STATIC function TMdiChildFolder_HandleEvent( nMsg, nWParam, nLParam) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+
+
+
+
+
+
+      if nMsg == 546
+         return ::MdiActivate( ::hWnd == nLParam, nLParam, nWParam )
+      endif
+
+
+return ::TWindow:HandleEvent( nMsg, nWParam, nLParam )
+
+
+
+UTILITY STATIC function TMdiChildFolder_MdiActivate( lOn, hWndAct, hWndDeAct) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+   if lOn
+      if ::oMenu <> nil
+         ::oWnd:SetMenu( ::oMenu, ::nMenuInfo )
+      endif
+   else
+      if ::oMenu <> nil
+         ::oWnd:SetMenu( ::oWnd:oMenuStart )
+      endif
+   endif
+
+return nil
+
+
+
+UTILITY STATIC function TMdiChildFolder_Print( oTarget, nRow, nCol, nScale) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+   if ::bPrint <> nil
+      Eval( ::bPrint, Self )
+      return nil
+   endif
+
+   if ::oControl <> nil
+      ::oControl:Print( oTarget, nRow, nCol, nScale )
+   else
+      ::TWindow:Print( oTarget, nRow, nCol, nScale )
+   endif
+
+return nil
+
+
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_Botones_Mdi() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+
+LOCAL nAncho := ::nWidth-16
+Local aCoors := GetCoors( FindWindow("Shell_TrayWnd","") )
+
+
+
+   ::oButtonClose := TBtnBmp():New( -2, 90, 45, 44,,, ::cDirExe+"W11_MDI_CLOSE.bmp",,, ::oBarMdiBts,,, .F., .F.,,,,, !.T.,, .T.,,, .F.,, !.F.,, .F., .F., .T.,,, .F.,, )
+
+      ::oButtonClose:cToolTip=Chr(13)+Chr(10)+"   Cerrar aplicación   "+Chr(13)+Chr(10)+" "
+      ::oButtonClose:bAction := { || ( ::oWnd:End() ) }
+
+
+
+
+
+
+      ::oButtonClose:bClrGrad := { | lInvert | If( lInvert,  { { 1/3, nRGB( 196,43,28), nRGB(196,43,28  ) },  { 2/3, nRGB( 196,43,28), nRGB(196,43,28 ) }   },  { { 1/2, nRGB( 218,218,218), nRGB(218,218,218 ) },  { 1/2, nRGB( 218,218,218), nRGB(218,218,218 ) }   } ) }
+
+
+   ::oButtonRestore := TBtnBmp():New( -2, 45, 46, 44,,, ::cDirExe+"W11_MDI_RESTAURAR.bmp",,, ::oBarMdiBts,,, .F., .F.,,,,, !.T.,, .T.,,, .F.,, !.F.,, .F., .F., .T.,,, .F.,, )
+
+      ::oButtonRestore:cToolTip=Chr(13)+Chr(10)+"   Restaurar tamaño   "+Chr(13)+Chr(10)+" "
+      ::oButtonRestore:bAction := { || ( ::oWnd:Move( ::nOldTop, ::nOldLeft, ::nOldWidth, ::nOldHeight,.T. ), ::Ajusta_botones_mdi() ) }
+
+
+
+
+
+
+      ::oButtonRestore:bClrGrad := { | lInvert | If( lInvert,  { { 1/3, nRGB( 228,228,228 ), nRGB( 228,228,228 ) },  { 2/3, nRGB( 228,228,228 ), nRGB( 228,228,228 ) }   },  { { 1/2, nRGB( 218,218,218), nRGB(218,218,218 ) },  { 1/2, nRGB( 218,218,218), nRGB(218,218,218 ) }   } ) }
+
+
+   ::oButtonMaxi := TBtnBmp():New( -2, 45, 46, 44,,, ::cDirExe+"W11_MDI_MAXIMIZAR.bmp",,, ::oBarMdiBts,,, .F., .F.,,,,, !.T.,, .T.,,, .F.,, !.F.,, .F., .F., .T.,,, .F.,, )
+
+      ::oButtonMaxi:cToolTip=Chr(13)+Chr(10)+"   Maximizar tamaño   "+Chr(13)+Chr(10)+" "
+      ::oButtonMaxi:bAction := { || ( ::oWnd:Move(0,0,aCoors[4],aCoors[1],.T.), ::Ajusta_Botones_mdi() ) }
+
+
+
+
+
+
+      ::oButtonMaxi:bClrGrad := { | lInvert | If( lInvert,  { { 1/3, nRGB( 228,228,228 ), nRGB( 228,228,228 ) },  { 2/3, nRGB( 228,228,228 ), nRGB( 228,228,228 ) }   },  { { 1/2, nRGB( 218,218,218), nRGB(218,218,218 ) },  { 1/2, nRGB( 218,218,218), nRGB(218,218,218 ) }   } ) }
+
+   ::oButtonMinimize := TBtnBmp():New( -2, 0, 46, 44,,, ::cDirExe+"W11_MDI_MINIMIZAR.bmp",,, ::oBarMdiBts,,, .F., .F.,,,,, !.T.,, .T.,,, .F.,, !.F.,, .F., .F., .T.,,, .F.,, )
+
+      ::oButtonMinimize:cToolTip=Chr(13)+Chr(10)+"   Minimizar   "+Chr(13)+Chr(10)+" "
+      ::oButtonMinimize:bAction := { || ShowWindow( ::oWnd:hWnd, 6 )  }
+
+
+
+
+
+
+      ::oButtonMinimize:bClrGrad := { | lInvert | If( lInvert,  { { 1/3, nRGB( 228,228,228 ), nRGB( 228,228,228 ) },  { 2/3, nRGB( 228,228,228 ), nRGB( 228,228,228 ) }   },  { { 1/2, nRGB( 218,218,218), nRGB(218,218,218 ) },  { 1/2, nRGB( 218,218,218), nRGB(218,218,218 ) }   } ) }
+
+
+
+      ::Movimientos_ventana()
+
+
+
+return(nil)
+
+
+UTILITY STATIC function TMdiChildFolder_Ajusta_botones_mdi() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+
+LOCAL nAncho := ::nWidth-16
+Local aCoors := GetCoors( FindWindow("Shell_TrayWnd","") )
+
+IF VALTYPE( ::oBarFolder )<>"O"
+   msgalert("No existe ::oBarFolder ")
+ENDIF
+
+
+::oBarFolder:nWidth := nAncho -135
+
+
+::oBarMdiBts:nLeft = nAncho - 135
+
+
+
+IF ::oWnd:nTop = 0 .AND. ::oWnd:nLeft = 0 .AND. ::oWnd:nWidth = aCoors[4] .AND. ::oWnd:nHeight = aCoors[1]
+   ::oButtonMaxi:Hide()
+   ::oButtonRestore:Show()
+ELSE
+   ::oButtonMaxi:Show()
+   ::oButtonRestore:Hide()
+ENDIF
+
+RETURN(NIL)
+
+
+
+UTILITY STATIC function TMdiChildFolder_Movimientos_ventana() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+
+
+::oBarFolder:bLDblClick := { || ( ::Cambia_mdiframe(), ::Paint() ) }
+
+
+::oBarFolder:bLClicked := { | nRow, nCol | If( nRow < 25, ( CursorDrag(), ::Capture(), nRowPos := nRow, nColPos := nCol, lDrag := .T. ),) }
+
+
+
+
+::bLClicked = { | nRow, nCol | If( nRow > 25 .AND. nRow < ::nHeight-50 .AND. nCol > ::nWidth - 50 .AND. nCol < ::nWidth + 50, ( CursorWE(), LockWindowUpdate( ::oWnd:hWnd ), ::Capture(), nRowPos := nRow, nColPos := nCol, lRResize := .T. ),) , If( nRow > 25 .AND. nRow < ::nHeight    .AND. nRow > ::nHeight- 80, ( CursorNS(), LockWindowUpdate( ::oWnd:hWnd ), ::Capture(), nRowPos := nRow, nColPos := nCol, lBResize := .T. ),) }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+::bMMoved = { | nRow, nCol | TrackMouseEvent( ::hWnd, 2 ), If( nRow > 25 .AND. nRow < ::nHeight-50 .AND. nCol > ::nWidth - 30 .AND. nCol < ::nWidth + 50,  CursorWE(), ), If( nRow > 25 .AND. nRow < ::nHeight    .AND. nRow > ::nHeight- 50, CursorNS(), ) , If( lDrag .AND. IsOverWnd( ::oWnd:hWnd, nRow, nCol ) , ( ::oWnd:Move( ::oWnd:nTop - ::nTopFolderPosition + nRow - nRowPos, ::oWnd:nLeft + nCol - nColPos,,, .T. ), ::Se_ha_movido() ), ), If( lRResize   , ( CursorWE(), ::oWnd:SetSize( ::oWnd:nWidth + nCol - nColPos, ::oWnd:nHeight, .F. ), nColPos := nCol, nRowPos := nRow, ::Ha_cambiado() ), ) , If( lBResize , ( CursorNS(), ::oWnd:SetSize( ::oWnd:nWidth, ::oWnd:nHeight + nRow - nRowPos, .T. ), nColPos := nCol, nRowPos := nRow, ::Ha_cambiado() ), ) }
+
+
+
+
+::bLButtonUp = { | nRow, nCol | CursorArrow(), ::oWnd:SetSize( ::oWnd:nWidth, ::oWnd:nHeight, .T. ), ReleaseCapture(), lDrag := .F., lRResize := .F., lBResize := .F., LockWindowUpdate(), ::Refresh() }
+
+
+return(nil)
+
+
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_Cambia_mdiframe() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+Local aCoors := GetCoors( FindWindow("Shell_TrayWnd","") )
+Local i := 1
+
+IF ::oWnd:nTop = 0 .AND. ::oWnd:nLeft = 0 .AND. ::oWnd:nWidth = aCoors[4] .AND. ::oWnd:nHeight = aCoors[1]
+  ::oWnd:Move( ::nOldTop, ::nOldLeft, ::nOldWidth, ::nOldHeight,.T. )
+ELSE
+   ::oWnd:Move( 0,0, aCoors[4], aCoors[1], .T. )
+ENDIF
+
+UpdateWindow( ::oWnd:hWnd )
+::Ajusta_botones_mdi()
+
+RETURN(NIL)
+
+
+UTILITY STATIC function TMdiChildFolder_Se_ha_movido() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+::nOldTop    := ::oWnd:nTop
+::nOldLeft   := ::oWnd:nLeft
+::nOldWidth  := ::oWnd:nWidth
+::nOldHeight := ::oWnd:nHeight
+
+LockWindowUpdate( ::oWnd:hWnd )
+::Ajusta_botones_mdi()
+
+RETURN(NIL)
+
+
+
+UTILITY STATIC function TMdiChildFolder_Ha_cambiado() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+::nOldTop    := ::oWnd:nTop
+::nOldLeft   := ::oWnd:nLeft
+::nOldWidth  := ::oWnd:nWidth
+::nOldHeight := ::oWnd:nHeight
+
+LockWindowUpdate( ::oWnd:hWnd )
+::Ajusta_botones_mdi()
+
+return(nil)
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_Paint() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+local i:=0, iZ:=0, ii:=0
+local acCaptions:={}
+local aCaptionButtons := {}
+local nPos:=10
+local lEncontrado:=.F.
+LOCAL X:=0, z:=0
+LOCAL oFont
+LOCAL nCaso:=3
+LOCAL nDelete:=0
+LOCAL MiniButton
+LOCAL nBtnWidth  := 119
+LOCAL nBtnHeight := 28
+LOCAL oIcono1, oIcono2
+LOCAL N:=0, aVentanas:={}
+
+
+
+
+
+SysRefresh()
+if ::bPainted<>nil
+   EVAL(::bPainted)
+endif
+
+
+
+if ::oBarFolder:ClassName() = "NIL"
+   return(nil)
+endif
+if ::oBarFolder:ClassName() <> "TBAR"
+   IF VALTYPE(::oBarFolder:aControls)="U"
+      ::oBarFolder:aControls := {}
+   ENDIF
+endif
+
+
+
+acCaptions:=::genera_botones_mdi()
+
+aCaptionButtons:={}
+
+for i=1 to len(::oBarFolder:aControls)
+   aadd(aCaptionButtons, ::oBarFolder:aControls[i]:cCaption )
+next
+
+
+
+
+
+IF LEN(aCaptionButtons)=LEN(acCaptions)
+
+
+   nPos:=nPos-( (nMdiPos-1)*nBtnWidth )
+   for i=1 to len( acCaptions )
+       ::aBotonesFolder[i]:cCaption := acCaptions[i]
+       ::aBotonesFolder[i]:nLeft:=nPos+((i-1)*nBtnWidth)
+       ::aBotonesFolder[i]:bAction := HazBlock( i )
+       ::aBotonesFolder[i]:lTransparent = .T.
+
+         IF ::aBotonesFolder[i]:cCaption==::oBarFolder:oWnd:cCaption
+            ::aBotonesFolder[i]:nTop := 10
+            ::aBotonesFolder[i]:nHeight := 34
+            ::aBotonesFolder[i]:SetColor( 0, 8421504 )
+            ::aBotonesFolder[i]:nRound := 5
+         ELSE
+            ::aBotonesFolder[i]:nTop := 16
+            ::aBotonesFolder[i]:nHeight := 34
+            ::aBotonesFolder[i]:SetColor( 12632256, 8421504)
+            ::aBotonesFolder[i]:nRound := 0
+         ENDIF
+
+         ::aBotonesFolder[i]:Update()
+         ::aBotonesFolder[i]:Refresh()
+   next
+
+ENDIF
+
+::Ajusta_botones_mdi()
+
+::oBarFolder:Refresh()
+::MOVER_VENTANAS_NO_VISIBLES(0)
+
+::TWindow:Paint()
+
+return(nil)
+
+
+
+
+
+FUNCTION HazBlock( x )
+
+Return &("{ || SelectMdi(" +LTrim(Str(x))+" ) }" )
+
+
+
+
+FUNCTION HazBlock2( oBoton )
+
+LOCAL X := oBoton:nId
+
+Return &("{ || MakeTip(" +LTrim(Str(x))+" ) }" )
+
+
+FUNCTION SelectMdi(nNumeroVentana)
+
+
+if valtype(nNumeroVentana)="C"
+   msginfo("he recibido un caracter "+nNumeroVentana)
+endif
+
+
+   oVentanaFrame:oWndClient:ChildActivate( oVentanaFrame:oWndClient:aWnd[nNumeroVentana] )
+
+
+return(nil)
+
+
+
+UTILITY STATIC function TMdiChildFolder_Genera_botones_mdi() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+LOCAL aDevolver:={}, i:=1
+
+
+FOR i=1 TO LEN(::oWnd:oWndClient:aWnd)
+   AADD(aDevolver, ::oWnd:oWndClient:aWnd[i]:cCaption )
+next
+
+RETURN( aDevolver )
+
+
+
+UTILITY STATIC function TMdiChildFolder_Borra_boton_todas() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+local i := 1
+
+local aVentanas := ::Genera_botones_mdi()
+
+local nDelete:=  0
+
+local a2CaptionButtons:={}
+
+if len(::oWnd:oWndClient:aWnd) = 0
+   msgwait("Hasta pronto .....","Cerrando aplicación."+SPACE(20),1)
+   __Quit()
+   return(nil)
+endif
+
+
+for i=1 to len(::oWnd:oWndClient:aWnd[1]:oBarFolder:aControls)
+   aadd(a2CaptionButtons, ::oWnd:oWndClient:aWnd[1]:oBarFolder:aControls[i]:cCaption )
+next
+
+nDelete := QueElementoBorrar(a2CaptionButtons,aVentanas)
+if nDelete = 0
+   return(nil)
+endif
+
+for i = 1 to len ( aVentanas )
+   if len( ::oWnd:oWndClient:aWnd[i]:aBotonesFolder ) < nDelete
+
+   else
+      ::oWnd:oWndClient:aWnd[i]:aBotonesFolder[nDelete]:Hide()
+      ::oWnd:oWndClient:aWnd[i]:aBotonesFolder[nDelete]:End()
+      aDel(::oWnd:oWndClient:aWnd[i]:aBotonesFolder,nDelete)
+      aSize(::oWnd:oWndClient:aWnd[i]:aBotonesFolder, Len( ::oWnd:oWndClient:aWnd[i]:aBotonesFolder )-1 )
+      ADel(::oWnd:oWndClient:aWnd[i]:oBarFolder:aControls, nDelete )
+      ASize( ::oWnd:oWndClient:aWnd[i]:oBarFolder:aControls, Len( ::oWnd:oWndClient:aWnd[i]:oBarFolder:aControls ) - 1 )
+   endif
+
+
+   ::oWnd:oWndClient:aWnd[i]:paint()
+
+next
+
+return(nil)
+
+
+FUNCTION Que2ElementosCrear(nVentana,aVentanas,aBotones)
+
+LOCAL aDevolver := {}
+LOCAL X := 1
+LOCAL Z := 1
+LOCAL lEncontrado := .F.
+LOCAL cBuscar := ""
+
+FOR X=1 TO LEN(aVentanas)
+   cBuscar:=aVentanas[x]
+   FOR Z=1 TO LEN(aBotones)
+      IF aBotones[z]:cCaption==cBuscar
+         lEncontrado:=.T.
+      ENDIF
+   next
+   IF lEncontrado=.F.
+      aadd(aDevolver,cBuscar)
+   ENDIF
+   lEncontrado:=.F.
+next
+
+return(aDevolver)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FUNCTION QueElementoBorrar(aCaptionButtons,acCaptions)
+
+local x:=0, z:=0
+local cBuscar:=""
+local nDevolver:=0
+local lEncontrado:=.F.
+for x:=1 to len(aCaptionButtons)
+   cBuscar:=aCaptionButtons[x]
+   lEncontrado:=.F.
+   for z:=1 to len(acCaptions)
+      IF cBuscar==acCaptions[z]
+         lEncontrado=.T.
+      ENDIF
+   next
+   IF lEncontrado=.F.
+      nDevolver:=x
+   ENDIF
+next
+
+return(nDevolver)
+
+
+
+UTILITY STATIC function TMdiChildFolder_GetNewMdiCaption( cTitle) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+LOCAL nVentana := 0
+LOCAL i := 1
+LOCAL nPosA:=0, nPosB:=0
+LOCAL cUltimoEncontrado := ""
+
+LOCAL cDevolver:=""
+
+FOR i=1 TO LEN( ::oWnd:oWndClient:aWnd )
+      IF ::oWnd:oWndClient:aWnd[i]:cCaption = cTitle
+         ++nVentana
+         cUltimoEncontrado = ::oWnd:oWndClient:aWnd[i]:cCaption
+      ENDIF
+next
+
+IF nVentana = 0
+   RETURN( cTitle )
+ELSE
+   IF AT("[",cUltimoEncontrado) = 0
+      ++nVentana
+      RETURN( cTitle+" ["+ALLTRIM(STR(nVentana))+"]"  )
+   ELSE
+      nPosA := AT("[",cUltimoEncontrado)
+      nPosB := AT("]",cUltimoEncontrado)
+      nVentana:= VAL( SUBSTR( cUltimoEncontrado, nPosA+1, nPosB-(nPosA+1) ) )+1
+      RETURN( cTitle+" ["+ALLTRIM(STR(nVentana))+"]" )
+   ENDIF
+ENDIF
+
+RETURN( cTitle )
+
+
+
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_Mover_ventanas_no_visibles( nDesplazamiento) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+local nPosicion:=10
+local i:=0
+local nBtnWidth := 119
+
+nMdiPos := nMdiPos + nDesplazamiento
+IF nMdiPos < 1 ; nMdiPos = 1 ; ENDIF
+IF nMdiPos > LEN( ::oBarFolder:aControls ) ; nMdiPos = LEN( ::oBarFolder:aControls ) ; ENDIF
+
+IF nMdiPos=1
+   nPosicion:=10
+ELSE
+   nPosicion:=nPosicion-( (nMdiPos-1)*nBtnWidth )
+ENDIF
+
+for i=1 to len(::oBarFolder:aControls)
+
+   ::oBarFolder:aControls[i]:nLeft:=nPosicion+((i-1)*nBtnWidth)
+
+   IF ::oBarFolder:aControls[i]:nLeft<10
+      ::oBarFolder:aControls[i]:nTop:= -100
+   ELSE
+      IF ::oBarFolder:aControls[i]:cCaption==::oBarFolder:oWnd:cCaption
+         ::oBarFolder:aControls[i]:nTop:=10
+      ELSE
+         ::oBarFolder:aControls[i]:nTop:=16
+      ENDIF
+   ENDIF
+
+
+next
+
+return(nil)
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_MenuFolders( oButton, nRow, nCol) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+
+LOCAL aVentanasMdi:=::Genera_botones_mdi()
+LOCAL I:=1
+local oMenu
+LOCAL nRowMenu, nColMenu
+
+IF oButton<>NIL
+   nRowMenu:=oButton:nTop+oButton:oWnd:nTop+oButton:nHeight
+   nColMenu:=oButton:nLeft
+ELSE
+   nRowMenu:=nRow
+   nColMenu:=nCol
+ENDIF
+
+
+oMenu := MenuBegin( .T.,,, .F., .F.,,,,,,,,,, .F.,, .F., .F., .F., .F.,, ,,,,,, .F.,, .F., .F.,,,,,,,,,, .F.,,,,,,, )
+   FOR I=1 TO LEN(aVentanasMdi)
+      IF aVentanasMdi[i]==Self:cCaption
+         MenuAddItem( aVentanasMdi[i],, .T.,,,,, oMenu,,,, .F.,,, .F., ,.F., .F.,,,,,,,,,, .F., .F.,,,,,,, ,, .F., .F., .F.,,,,, .F., .F., .F. )
+      ELSE
+         MenuAddItem( aVentanasMdi[i],, .F.,,,,, oMenu,,,, .F.,,, .F., ,.F., .F.,,,,,,,,,, .F., .F.,,,,,,, ,, .F., .F., .F.,,,,, .F., .F., .F. )
+      ENDIF
+   next
+   MenuAddItem(,,,,,,,,,,,,,,,,,.T.,,,,,,,,,,,,,,,,,)
+   MenuAddItem( "Ir al menú / solapa 1",, .F.,, {|oMenuItem|::GoToMenu()}, "W11_GO_FIRST.BMP",, oMenu,,,, .F.,,, .F., ,.F., .F.,,,,,,,,,, .F., .F.,,,,,,, ,, .F., .F., .F.,,,,, .F., .F., .F. )
+   MenuAddItem( "Mover ventanas a la izquierda",, .F.,, {|oMenuItem|::Mover_ventanas_no_visibles(-1)}, "W11_MDI_LEFT.BMP",, oMenu,,,, .F.,,, .F., ,.F., .F.,,,,,,,,,, .F., .F.,,,,,,, ,, .F., .F., .F.,,,,, .F., .F., .F. )
+   MenuAddItem( "Mover ventanas a la derecha",, .F.,, {|oMenuItem|::Mover_ventanas_no_visibles(+1)}, "W11_MDI_RIGHT.BMP",, oMenu,,,, .F.,,, .F., ,.F., .F.,,,,,,,,,, .F., .F.,,,,,,, ,, .F., .F., .F.,,,,, .F., .F., .F. )
+   MenuAddItem(,,,,,,,,,,,,,,,,,.T.,,,,,,,,,,,,,,,,,)
+   MenuAddItem( "Cerrar",, .F.,, {|oMenuItem|::END()}, "W11_CLOSE.BMP",, oMenu,,,, .F.,,, .F., ,.F., .F.,,,,,,,,,, .F., .F.,,,,,,, ,, .F., .F., .F.,,,,, .F., .F., .F. )
+MenuEnd()
+
+FOR I=1 TO LEN(aVentanasMdi)
+   oMenu:aItems[i]:bAction := HazBlock(i)
+next
+
+oMenu:Activate( nRowMenu,nColMenu, Self , .F. )
+
+RETURN(NIL)
+
+
+
+UTILITY STATIC function TMdiChildFolder_GoToMenu() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+LOCAL i := nMdiPos
+
+while .T.
+   IF I = 1 ; EXIT ; ENDIF
+   ::MOVER_VENTANAS_NO_VISIBLES(-1)
+   --i
+ENDDO
+
+nMdiPos := 1
+SelectMdi(1)
+
+return(nil)
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_RESIZE( nSizeType, nWidth, nHeight) ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+   ::CoorsUpdate()
+
+
+   if ::oTop <> nil
+      ::oTop:AdjTop()
+   endif
+   if ::oBottom <> nil
+      ::oBottom:AdjBottom()
+   endif
+
+   if ::oMsgBar <> nil .AND. ! ::oMsgBar == ::oBottom
+      ::oMsgBar:Adjust()
+   endif
+   if ::oBar <> nil .AND. ! ::oBar == ::oTop
+      ::oBar:Adjust()
+   endif
+
+   if ::oLeft <> nil
+      ::oLeft:AdjLeft()
+   endif
+   if ::oRight <> nil
+      ::oRight:AdjRight()
+   endif
+
+   if ::oClient <> nil
+      ::oClient:nTop := ::nTop+105
+      ::oClient:nLeft := ::nLeft+15
+      ::oClient:nRight := ::nRight-30
+      ::oClient:nBottom := ::nBottom-25
+      ::oClient:nWidth := ::nWidth-30
+      ::oClient:nHeight := ::nHeight-120
+   endif
+
+   if ::OnResize <> nil
+      Eval( ::OnResize, Self )
+   endif
+
+   if ::bResized <> nil
+      Eval( ::bResized, nSizeType, nWidth, nHeight )
+   endif
+
+
+return(nil)
+
+
+
+
+UTILITY STATIC function TMdiChildFolder_Crea_Folders() ; local Self AS CLASS TMdiChildFolder := QSelf() AS CLASS TMdiChildFolder
+
+LOCAL aVentanas:={}
+LOCAL X:=1
+LOCAL nVentana
+LOCAL nBtnWidth  := 119
+LOCAL nBtnHeight := 28
+
+LOCAL cNuevaVentana:=""
+
+   aVentanas:=::Genera_botones_mdi()
+
+   nVentana:=LEN(::oWnd:oWndClient:aWnd)
+
+   FOR X:=1 TO LEN(aVentanas)
+      AADD( ::oWnd:oWndClient:aWnd[nVentana]:aBotonesFolder, nil )
+
+
+
+
+
+
+               ::oWnd:oWndClient:aWnd[nVentana]:aBotonesFolder[LEN(::oWnd:oWndClient:aWnd[nVentana]:aBotonesFolder)] := TBtnBmp():New( 1, 1, nBtnWidth, nBtnHeight,,,,,, ::oWnd:oWndClient:aWnd[nVentana]:oBarFolder,,, .F., .T., aVentanas[x],,,, !.T.,, .F.,,, .F.,, !.F.,, .T., .F., .T., 8421504, 12632256, .F.,, )
+   next
+   ::Paint()
+
+
+   FOR X:=1 TO LEN(aVentanas)-1
+      AADD( ::oWnd:oWndClient:aWnd[x]:aBotonesFolder, nil )
+
+
+
+
+
+
+               ::oWnd:oWndClient:aWnd[x]:aBotonesFolder[LEN(::oWnd:oWndClient:aWnd[x]:aBotonesFolder)] := TBtnBmp():New( 1, 1, nBtnWidth, nBtnHeight,,,,,, ::oWnd:oWndClient:aWnd[x]:oBarFolder,,, .F., .T., ::cCaption,,,, !.T.,, .F.,,, .F.,, !.F.,, .T., .F., .T., 8421504, 12632256, .F.,, )
+   next
+
+return(nil)

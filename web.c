@@ -1,0 +1,398 @@
+/*
+ * xHarbour 1.2.3 Intl. (SimpLex) (Build 20221118)
+ * Generated C source code from <web.prg>
+ * Command: web /n /iC:\FWH\\include;c:\xharbour\include /w /p 
+ * Created: 2025.08.05 09:53:02 (Borland/Embarcadero C++ 7.4 (32-bit))
+ */
+
+#include "hbvmpub.h"
+#include "hbpcode.h"
+#include "hbinit.h"
+
+#define __PRG_SOURCE__ "web.prg"
+
+/* Forward declarations of all PRG defined Functions. */
+HB_FUNC( OPCIONWEB );
+HB_FUNC_STATIC( WEB2 );
+HB_FUNC_INITSTATICS();
+
+/* Forward declarations of all externally defined Functions. */
+/* Skipped DEFERRED call to: 'DIVERTCONSTRUCTORCALL' */
+HB_FUNC_EXTERN( GETPROCADD );
+HB_FUNC_EXTERN( TACTIVEX );
+HB_FUNC_EXTERN( ERRORSYS );
+HB_FUNC_EXTERN( TMDICHILDFOLDER );
+HB_FUNC_EXTERN( TBAR );
+HB_FUNC_EXTERN( BOTONES_GENERALES );
+HB_FUNC_EXTERN( TWINDOW );
+HB_FUNC_EXTERN( NOR );
+HB_FUNC_EXTERN( TWEBVIEW );
+
+#undef HB_PRG_PCODE_VER
+#define HB_PRG_PCODE_VER 10
+
+#include "hbapi.h"
+
+HB_INIT_SYMBOLS_BEGIN( hb_vm_SymbolInit_WEB )
+{ "DIVERTCONSTRUCTORCALL", {HB_FS_PUBLIC | HB_FS_DEFERRED}, {NULL}, NULL },
+{ "GETPROCADD", {HB_FS_PUBLIC}, {HB_FUNCNAME( GETPROCADD )}, NULL },
+{ "TACTIVEX", {HB_FS_PUBLIC}, {HB_FUNCNAME( TACTIVEX )}, NULL },
+{ "ERRORSYS", {HB_FS_PUBLIC}, {HB_FUNCNAME( ERRORSYS )}, NULL },
+{ "OPCIONWEB", {HB_FS_PUBLIC | HB_FS_LOCAL | HB_FS_FIRST}, {HB_FUNCNAME( OPCIONWEB )}, &ModuleFakeDyn },
+{ "NEW", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "TMDICHILDFOLDER", {HB_FS_PUBLIC}, {HB_FUNCNAME( TMDICHILDFOLDER )}, NULL },
+{ "NEWAT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "TBAR", {HB_FS_PUBLIC}, {HB_FUNCNAME( TBAR )}, NULL },
+{ "NTOPFOLDERPOSITION", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "SETCOLOR", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_BRCLICKED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "MENUFOLDERS", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BOTONES_GENERALES", {HB_FS_PUBLIC}, {HB_FUNCNAME( BOTONES_GENERALES )}, NULL },
+{ "ACTIVATE", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BLCLICKED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BRCLICKED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BMOVED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_BRESIZED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "SETSIZE", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "NWIDTH", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "NHEIGHT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BPAINTED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BKEYDOWN", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_BINIT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "WEB2", {HB_FS_STATIC | HB_FS_LOCAL}, {HB_FUNCNAME( WEB2 )}, &ModuleFakeDyn },
+{ "BLBUTTONUP", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "TWINDOW", {HB_FS_PUBLIC}, {HB_FUNCNAME( TWINDOW )}, NULL },
+{ "NOR", {HB_FS_PUBLIC}, {HB_FUNCNAME( NOR )}, NULL },
+{ "TWEBVIEW", {HB_FS_PUBLIC}, {HB_FUNCNAME( TWEBVIEW )}, NULL },
+{ "HWND", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "NAVIGATE", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "SETUSERAGENT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BRESIZED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BINIT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "(_INITSTATICS00002)", {HB_FS_INITEXIT}, {hb_INITSTATICS}, &ModuleFakeDyn }
+HB_INIT_SYMBOLS_EX_END( hb_vm_SymbolInit_WEB, __PRG_SOURCE__,  0x000a )
+
+#if defined( HB_PRAGMA_STARTUP )
+   #pragma startup hb_vm_SymbolInit_WEB
+#elif defined( HB_DATASEG_STARTUP )
+   #define HB_DATASEG_BODY    HB_DATASEG_FUNC( hb_vm_SymbolInit_WEB )
+   #include "hbiniseg.h"
+#endif
+
+HB_FUNC( OPCIONWEB )
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_FRAME, 3, 2,	/* locals, params */
+/* 00003 */ HB_P_BASELINE, 10, 0,	/* 10 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 6,	/* TMDICHILDFOLDER */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 14,	/* 14 */
+	'N', 'a', 'v', 'e', 'g', 'a', 'd', 'o', 'r', ' ', 'w', 'e', 'b', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 1,	/* OWNDPRINCIPAL */
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 23,
+	HB_P_POPLOCALNEAR, 3,	/* OWND */
+/* 00057 */ HB_P_LINEOFFSET, 2,	/* 12 */
+	HB_P_MESSAGE, 7, 0,	/* NEWAT */
+	HB_P_PUSHSYMNEAR, 8,	/* TBAR */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 41,	/* 41 */
+	HB_P_MESSAGE, 9, 0,	/* NTOPFOLDERPOSITION */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_PLUS,
+	HB_P_ZERO,
+	HB_P_PUSHINT, 160, 5,	/* 1440 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_SENDSHORT, 11,
+	HB_P_POPLOCALNEAR, 4,	/* OBAR */
+/* 00095 */ HB_P_LINEOFFSET, 3,	/* 13 */
+	HB_P_MESSAGE, 10, 0,	/* SETCOLOR */
+	HB_P_PUSHLOCALNEAR, 4,	/* OBAR */
+	HB_P_ZERO,
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_SENDSHORT, 2,
+	HB_P_POP,
+/* 00111 */ HB_P_LINEOFFSET, 4,	/* 14 */
+	HB_P_MESSAGE, 11, 0,	/* _BRCLICKED */
+	HB_P_PUSHLOCALNEAR, 4,	/* OBAR */
+	HB_P_PUSHBLOCK, 25, 0,	/* 25 */
+	2, 0,	/* number of local parameters (2) */
+	1, 0,	/* number of local variables (1) */
+	3, 0,	/* OWND */
+	HB_P_MESSAGE, 12, 0,	/* MENUFOLDERS */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 1,	/* codeblockvar1 */
+	HB_P_ADDINT, 40, 0,	/* 40*/
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 3,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00146 */ HB_P_LINEOFFSET, 5,	/* 15 */
+	HB_P_PUSHSYMNEAR, 13,	/* BOTONES_GENERALES */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 4,	/* OBAR */
+	HB_P_PUSHLOCALNEAR, 1,	/* OWNDPRINCIPAL */
+	HB_P_PUSHLOCALNEAR, 2,	/* OAPP */
+	HB_P_DOSHORT, 3,
+/* 00159 */ HB_P_LINEOFFSET, 8,	/* 18 */
+	HB_P_MESSAGE, 14, 0,	/* ACTIVATE */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 15, 0,	/* BLCLICKED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 16, 0,	/* BRCLICKED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 17, 0,	/* BMOVED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 18, 0,	/* _BRESIZED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHBLOCK, 47, 0,	/* 47 */
+	3, 0,	/* number of local parameters (3) */
+	2, 0,	/* number of local variables (2) */
+	5, 0,	/* OWEBVIEW */
+	3, 0,	/* OWND */
+	HB_P_MESSAGE, 19, 0,	/* SETSIZE */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_MESSAGE, 20, 0,	/* NWIDTH */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_ADDINT, 211, 255,	/* -45*/
+	HB_P_MESSAGE, 21, 0,	/* NHEIGHT */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_ADDINT, 91, 255,	/* -165*/
+	HB_P_MESSAGE, 9, 0,	/* NTOPFOLDERPOSITION */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_MINUS,
+	HB_P_SENDSHORT, 2,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 1,
+	HB_P_MESSAGE, 22, 0,	/* BPAINTED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 23, 0,	/* BKEYDOWN */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 24, 0,	/* _BINIT */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHBLOCK, 24, 0,	/* 24 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	3, 0,	/* OWND */
+	5, 0,	/* OWEBVIEW */
+	HB_P_PUSHSYMNEAR, 25,	/* WEB2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_DUPLICATE,
+	HB_P_POPLOCALNEAR, 254,	/* localvar2 */
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 1,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 26, 0,	/* BLBUTTONUP */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 21,
+	HB_P_POP,
+/* 00309 */ HB_P_LINEOFFSET, 10,	/* 20 */
+	HB_P_PUSHNIL,
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 00314 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC_STATIC( WEB2 )
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_FRAME, 1, 2,	/* locals, params */
+/* 00003 */ HB_P_BASELINE, 27, 0,	/* 27 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 27,	/* TWINDOW */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 75,	/* 75 */
+	HB_P_MESSAGE, 9, 0,	/* NTOPFOLDERPOSITION */
+	HB_P_PUSHLOCALNEAR, 1,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_PLUS,
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHINT, 44, 1,	/* 300 */
+	HB_P_PUSHINT, 176, 4,	/* 1200 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSYMNEAR, 28,	/* NOR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLONG, 0, 0, 0, 16, 	/* 268435456 */
+	HB_P_PUSHLONG, 0, 0, 128, 0, 	/* 8388608 */
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 1,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'o', 'W', 'n', 'd', 'X', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 27,
+	HB_P_POPLOCALNEAR, 3,	/* OWNDX */
+/* 00081 */ HB_P_LINEOFFSET, 2,	/* 29 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 29,	/* TWEBVIEW */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 30, 0,	/* HWND */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_SENDSHORT, 2,
+	HB_P_POPLOCALNEAR, 2,	/* OWEBVIEW */
+/* 00103 */ HB_P_LINEOFFSET, 3,	/* 30 */
+	HB_P_MESSAGE, 31, 0,	/* NAVIGATE */
+	HB_P_PUSHLOCALNEAR, 2,	/* OWEBVIEW */
+	HB_P_PUSHSTRSHORT, 22,	/* 22 */
+	'h', 't', 't', 'p', ':', '/', '/', 'w', 'w', 'w', '.', 'g', 'o', 'o', 'g', 'l', 'e', '.', 'c', 'o', 'm', 0, 
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00137 */ HB_P_LINEOFFSET, 4,	/* 31 */
+	HB_P_MESSAGE, 32, 0,	/* SETUSERAGENT */
+	HB_P_PUSHLOCALNEAR, 2,	/* OWEBVIEW */
+	HB_P_PUSHSTRSHORT, 136,	/* 136 */
+	'M', 'o', 'z', 'i', 'l', 'l', 'a', '/', '5', '.', '0', ' ', '(', 'L', 'i', 'n', 'u', 'x', ';', ' ', 'A', 'n', 'd', 'r', 'o', 'i', 'd', ' ', '6', '.', '0', ';', ' ', 'N', 'e', 'x', 'u', 's', ' ', '5', ' ', 'B', 'u', 'i', 'l', 'd', '/', 'M', 'R', 'A', '5', '8', 'N', ')', ' ', 'A', 'p', 'p', 'l', 'e', 'W', 'e', 'b', 'K', 'i', 't', '/', '5', '3', '7', '.', '3', '6', ' ', '(', 'K', 'H', 'T', 'M', 'L', ',', ' ', 'l', 'i', 'k', 'e', ' ', 'G', 'e', 'c', 'k', 'o', ')', ' ', 'C', 'h', 'r', 'o', 'm', 'e', '/', '1', '0', '3', '.', '0', '.', '5', '0', '6', '0', '.', '5', '3', ' ', 'M', 'o', 'b', 'i', 'l', 'e', ' ', 'S', 'a', 'f', 'a', 'r', 'i', '/', '5', '3', '7', '.', '3', '6', 0, 
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00285 */ HB_P_LINEOFFSET, 6,	/* 33 */
+	HB_P_MESSAGE, 14, 0,	/* ACTIVATE */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 15, 0,	/* BLCLICKED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 16, 0,	/* BRCLICKED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 17, 0,	/* BMOVED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 33, 0,	/* BRESIZED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 22, 0,	/* BPAINTED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 23, 0,	/* BKEYDOWN */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 34, 0,	/* BINIT */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 26, 0,	/* BLBUTTONUP */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWNDX */
+	HB_P_SENDSHORT, 0,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 21,
+	HB_P_POP,
+/* 00364 */ HB_P_LINEOFFSET, 8,	/* 35 */
+	HB_P_PUSHLOCALNEAR, 2,	/* OWEBVIEW */
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 00370 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC_INITSTATICS()
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_STATICS, 35, 0, 2, 0,	/* symbol (_INITSTATICS), 2 statics */
+	HB_P_SFRAME, 35, 0,	/* symbol (_INITSTATICS) */
+	HB_P_ARRAYGEN, 0, 0,	/* 0 */
+	HB_P_POPSTATIC, 1, 0,	/* AFWSTACK */
+	HB_P_PUSHNIL,
+	HB_P_POPSTATIC, 2, 0,	/* _FWHTMP_ */
+	HB_P_ENDPROC
+/* 00019 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+

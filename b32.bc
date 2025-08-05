@@ -1,0 +1,46 @@
+-LC:\BCC740\lib;C:\BCC740\lib\psdk + 
+C:\BCC740\lib\c0w32.obj + 
+TESTMDIFOLDER.obj new.obj pdf25.obj visor.obj web.obj menu.obj mdichildfolder2.obj , + 
+TESTMDIFOLDER.exe, + 
+TESTMDIFOLDER.map, + 
+C:\FWH\\lib\Fivehx.lib C:\FWH\\lib\FiveHC.lib C:\FWH\\lib\libmysql.lib + 
+C:\FWH\\lib\pgsql.lib C:\FWH\\lib\libpq.lib + 
+c:\xharbour\lib\hbhpdf.lib + 
+c:\xharbour\lib\libharu.lib + 
+c:\xharbour\lib\png.lib + 
+c:\xharbour\lib\rtl.lib + 
+c:\xharbour\lib\vm.lib + 
+c:\xharbour\lib\gtgui.lib + 
+c:\xharbour\lib\lang.lib + 
+c:\xharbour\lib\macro.lib + 
+c:\xharbour\lib\rdd.lib + 
+c:\xharbour\lib\dbfntx.lib + 
+c:\xharbour\lib\dbfcdx.lib + 
+c:\xharbour\lib\dbffpt.lib + 
+c:\xharbour\lib\hbsix.lib + 
+c:\xharbour\lib\debug.lib + 
+c:\xharbour\lib\common.lib + 
+c:\xharbour\lib\codepage.lib + 
+c:\xharbour\lib\pp.lib + 
+c:\xharbour\lib\pcrepos.lib + 
+c:\xharbour\lib\ct.lib + 
+c:\xharbour\lib\zlib.lib + 
+c:\xharbour\lib\hbzip.lib + 
+c:\xharbour\lib\libmisc.lib + 
+c:\xharbour\lib\tip.lib + 
+c:\xharbour\lib\hbzebra.lib + 
+c:\xharbour\lib\hbcurl.lib + 
+c:\xharbour\lib\libcurl.lib + 
+C:\BCC740\lib\cw32.lib + 
+C:\BCC740\lib\import32.lib + 
+C:\BCC740\lib\psdk\uuid.lib + 
+C:\BCC740\lib\ws2_32.lib + 
+C:\BCC740\lib\psdk\odbc32.lib + 
+C:\BCC740\lib\psdk\rasapi32.lib + 
+C:\BCC740\lib\psdk\nddeapi.lib + 
+C:\BCC740\lib\psdk\msimg32.lib + 
+C:\BCC740\lib\psdk\psapi.lib + 
+C:\BCC740\lib\psdk\uxtheme.lib + 
+C:\BCC740\lib\psdk\gdiplus.lib + 
+C:\BCC740\lib\psdk\iphlpapi.lib + 
+C:\BCC740\lib\psdk\shell32.lib, 

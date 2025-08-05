@@ -1,0 +1,3553 @@
+/*
+ * xHarbour 1.2.3 Intl. (SimpLex) (Build 20221118)
+ * Generated C source code from <menu.prg>
+ * Command: menu /n /iC:\FWH\\include;c:\xharbour\include /w /p 
+ * Created: 2025.08.05 09:53:02 (Borland/Embarcadero C++ 7.4 (32-bit))
+ */
+
+#include "hbvmpub.h"
+#include "hbpcode.h"
+#include "hbinit.h"
+
+#define __PRG_SOURCE__ "menu.prg"
+
+/* Forward declarations of all PRG defined Functions. */
+HB_FUNC( MENU );
+HB_FUNC_STATIC( AGRADECE );
+HB_FUNC_STATIC( CENTRA_MENU );
+HB_FUNC( BOTONES_GENERALES );
+HB_FUNC( CREA_RIBBON2 );
+HB_FUNC_STATIC( CHANGESELECT );
+HB_FUNC( BACKSTAGE );
+HB_FUNC_INITSTATICS();
+
+/* Forward declarations of all externally defined Functions. */
+/* Skipped DEFERRED call to: 'DIVERTCONSTRUCTORCALL' */
+HB_FUNC_EXTERN( GETPROCADD );
+HB_FUNC_EXTERN( TACTIVEX );
+HB_FUNC_EXTERN( ERRORSYS );
+HB_FUNC_EXTERN( TFONT );
+HB_FUNC_EXTERN( TMDICHILDFOLDER );
+HB_FUNC_EXTERN( TBAR );
+HB_FUNC_EXTERN( TBTNBMP );
+HB_FUNC_EXTERN( MSGINFO );
+HB_FUNC_EXTERN( OPCIONWEB );
+HB_FUNC_EXTERN( VISORIMAGEN );
+HB_FUNC_EXTERN( PDF2025 );
+HB_FUNC_EXTERN( NEW );
+HB_FUNC_EXTERN( NEW2 );
+HB_FUNC_EXTERN( NEW3 );
+HB_FUNC_EXTERN( TIMAGE );
+HB_FUNC_EXTERN( LEN );
+HB_FUNC_EXTERN( MENUBEGIN );
+HB_FUNC_EXTERN( MENUADDITEM );
+HB_FUNC_EXTERN( MENUEND );
+HB_FUNC_EXTERN( TRIBBONBAR );
+HB_FUNC_EXTERN( AFILL );
+HB_FUNC_EXTERN( SCREENTOCLIENT );
+HB_FUNC_EXTERN( GETCURSORPOS );
+HB_FUNC_EXTERN( TRBTN );
+HB_FUNC_EXTERN( MSGALERT );
+HB_FUNC_EXTERN( TBACKSTAGE );
+HB_FUNC_EXTERN( NRGB );
+
+#undef HB_PRG_PCODE_VER
+#define HB_PRG_PCODE_VER 10
+
+#include "hbapi.h"
+
+HB_INIT_SYMBOLS_BEGIN( hb_vm_SymbolInit_MENU )
+{ "DIVERTCONSTRUCTORCALL", {HB_FS_PUBLIC | HB_FS_DEFERRED}, {NULL}, NULL },
+{ "GETPROCADD", {HB_FS_PUBLIC}, {HB_FUNCNAME( GETPROCADD )}, NULL },
+{ "TACTIVEX", {HB_FS_PUBLIC}, {HB_FUNCNAME( TACTIVEX )}, NULL },
+{ "ERRORSYS", {HB_FS_PUBLIC}, {HB_FUNCNAME( ERRORSYS )}, NULL },
+{ "MENU", {HB_FS_PUBLIC | HB_FS_LOCAL | HB_FS_FIRST}, {HB_FUNCNAME( MENU )}, &ModuleFakeDyn },
+{ "NEW", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "TFONT", {HB_FS_PUBLIC}, {HB_FUNCNAME( TFONT )}, NULL },
+{ "TMDICHILDFOLDER", {HB_FS_PUBLIC}, {HB_FUNCNAME( TMDICHILDFOLDER )}, NULL },
+{ "NEWAT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "TBAR", {HB_FS_PUBLIC}, {HB_FUNCNAME( TBAR )}, NULL },
+{ "SETCOLOR", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_BRCLICKED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "MENUFOLDERS", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BOTONES_GENERALES", {HB_FS_PUBLIC | HB_FS_LOCAL}, {HB_FUNCNAME( BOTONES_GENERALES )}, &ModuleFakeDyn },
+{ "TBTNBMP", {HB_FS_PUBLIC}, {HB_FUNCNAME( TBTNBMP )}, NULL },
+{ "MSGINFO", {HB_FS_PUBLIC}, {HB_FUNCNAME( MSGINFO )}, NULL },
+{ "OPCIONWEB", {HB_FS_PUBLIC}, {HB_FUNCNAME( OPCIONWEB )}, NULL },
+{ "_NROUND", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "VISORIMAGEN", {HB_FS_PUBLIC}, {HB_FUNCNAME( VISORIMAGEN )}, NULL },
+{ "PDF2025", {HB_FS_PUBLIC}, {HB_FUNCNAME( PDF2025 )}, NULL },
+{ "NEW", {HB_FS_PUBLIC}, {HB_FUNCNAME( NEW )}, NULL },
+{ "NEW2", {HB_FS_PUBLIC}, {HB_FUNCNAME( NEW2 )}, NULL },
+{ "NEW3", {HB_FS_PUBLIC}, {HB_FUNCNAME( NEW3 )}, NULL },
+{ "TIMAGE", {HB_FS_PUBLIC}, {HB_FUNCNAME( TIMAGE )}, NULL },
+{ "ACTIVATE", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BLCLICKED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BRCLICKED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BMOVED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BRESIZED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_BPAINTED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "CENTRA_MENU", {HB_FS_STATIC | HB_FS_LOCAL}, {HB_FUNCNAME( CENTRA_MENU )}, &ModuleFakeDyn },
+{ "AGRADECE", {HB_FS_STATIC | HB_FS_LOCAL}, {HB_FUNCNAME( AGRADECE )}, &ModuleFakeDyn },
+{ "BKEYDOWN", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BINIT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "BLBUTTONUP", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "END", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_NWIDTH", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "NWIDTH", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_NLEFT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "LEN", {HB_FS_PUBLIC}, {HB_FUNCNAME( LEN )}, NULL },
+{ "AWND", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "OWNDCLIENT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "OWND", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "GOTOMENU", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "MOVER_VENTANAS_NO_VISIBLES", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "CREA_RIBBON2", {HB_FS_PUBLIC | HB_FS_LOCAL}, {HB_FUNCNAME( CREA_RIBBON2 )}, &ModuleFakeDyn },
+{ "MENUBEGIN", {HB_FS_PUBLIC}, {HB_FUNCNAME( MENUBEGIN )}, NULL },
+{ "MENUADDITEM", {HB_FS_PUBLIC}, {HB_FUNCNAME( MENUADDITEM )}, NULL },
+{ "MENUEND", {HB_FS_PUBLIC}, {HB_FUNCNAME( MENUEND )}, NULL },
+{ "TRIBBONBAR", {HB_FS_PUBLIC}, {HB_FUNCNAME( TRIBBONBAR )}, NULL },
+{ "NSTART", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "AFILL", {HB_FS_PUBLIC}, {HB_FUNCNAME( AFILL )}, NULL },
+{ "ACLRTABTXT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "NOPTION", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "NOVERPROMPT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "SCREENTOCLIENT", {HB_FS_PUBLIC}, {HB_FUNCNAME( SCREENTOCLIENT )}, NULL },
+{ "HWND", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "GETCURSORPOS", {HB_FS_PUBLIC}, {HB_FUNCNAME( GETCURSORPOS )}, NULL },
+{ "BACKSTAGE", {HB_FS_PUBLIC | HB_FS_LOCAL}, {HB_FUNCNAME( BACKSTAGE )}, &ModuleFakeDyn },
+{ "_NLEFTMARGIN", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "CALCPOS", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "TRBTN", {HB_FS_PUBLIC}, {HB_FUNCNAME( TRBTN )}, NULL },
+{ "_AGRADIANT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_CTOOLTIP", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "MSGALERT", {HB_FS_PUBLIC}, {HB_FUNCNAME( MSGALERT )}, NULL },
+{ "ADDGROUP", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "ADDBUTTON", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "_LSELECTED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "LSELECTED", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "REFRESH", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "SETFILE", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "CHANGESELECT", {HB_FS_STATIC | HB_FS_LOCAL}, {HB_FUNCNAME( CHANGESELECT )}, &ModuleFakeDyn },
+{ "TBACKSTAGE", {HB_FS_PUBLIC}, {HB_FUNCNAME( TBACKSTAGE )}, NULL },
+{ "ADDOPTION", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "NRGB", {HB_FS_PUBLIC}, {HB_FUNCNAME( NRGB )}, NULL },
+{ "CPROMPT", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "SETBACKSTAGE", {HB_FS_PUBLIC}, {NULL}, NULL },
+{ "(_INITSTATICS00002)", {HB_FS_INITEXIT}, {hb_INITSTATICS}, &ModuleFakeDyn }
+HB_INIT_SYMBOLS_EX_END( hb_vm_SymbolInit_MENU, __PRG_SOURCE__,  0x000a )
+
+#if defined( HB_PRAGMA_STARTUP )
+   #pragma startup hb_vm_SymbolInit_MENU
+#elif defined( HB_DATASEG_STARTUP )
+   #define HB_DATASEG_BODY    HB_DATASEG_FUNC( hb_vm_SymbolInit_MENU )
+   #include "hbiniseg.h"
+#endif
+
+HB_FUNC( MENU )
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_FRAME, 12, 2,	/* locals, params */
+/* 00003 */ HB_P_BASELINE, 13, 0,	/* 13 */
+	HB_P_TRUE,
+	HB_P_POPLOCALNEAR, 9,	/* LINVERT */
+/* 00009 */ HB_P_LINEOFFSET, 1,	/* 14 */
+	HB_P_PUSHBYTE, 6,	/* 6 */
+	HB_P_ARRAYDIM, 1, 0,	/* 1 */
+	HB_P_POPLOCALNEAR, 11,	/* OBT */
+/* 00018 */ HB_P_LINEOFFSET, 7,	/* 20 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 6,	/* TFONT */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'S', 'e', 'g', 'o', 'e', ' ', 'U', 'I', 0, 
+	HB_P_ZERO,
+	HB_P_PUSHBYTE, 236,	/* -20 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 18,
+	HB_P_POPLOCALNEAR, 4,	/* OFONT */
+/* 00061 */ HB_P_LINEOFFSET, 8,	/* 21 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 6,	/* TFONT */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'S', 'e', 'g', 'o', 'e', ' ', 'U', 'I', 0, 
+	HB_P_ZERO,
+	HB_P_PUSHBYTE, 244,	/* -12 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 18,
+	HB_P_POPLOCALNEAR, 5,	/* OFONT2 */
+/* 00104 */ HB_P_LINEOFFSET, 10,	/* 23 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 7,	/* TMDICHILDFOLDER */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 7,	/* 7 */
+	'I', 'n', 'i', 'c', 'i', 'o', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 1,	/* OWNDPRINCIPAL */
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 23,
+	HB_P_POPLOCALNEAR, 3,	/* OWND */
+/* 00150 */ HB_P_LINEOFFSET, 12,	/* 25 */
+	HB_P_MESSAGE, 8, 0,	/* NEWAT */
+	HB_P_PUSHSYMNEAR, 9,	/* TBAR */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 41,	/* 41 */
+	HB_P_ZERO,
+	HB_P_PUSHINT, 160, 5,	/* 1440 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_SENDSHORT, 11,
+	HB_P_POPLOCALNEAR, 6,	/* OBAR */
+/* 00180 */ HB_P_LINEOFFSET, 13,	/* 26 */
+	HB_P_MESSAGE, 10, 0,	/* SETCOLOR */
+	HB_P_PUSHLOCALNEAR, 6,	/* OBAR */
+	HB_P_ZERO,
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_SENDSHORT, 2,
+	HB_P_POP,
+/* 00196 */ HB_P_LINEOFFSET, 14,	/* 27 */
+	HB_P_MESSAGE, 11, 0,	/* _BRCLICKED */
+	HB_P_PUSHLOCALNEAR, 6,	/* OBAR */
+	HB_P_PUSHBLOCK, 25, 0,	/* 25 */
+	2, 0,	/* number of local parameters (2) */
+	1, 0,	/* number of local variables (1) */
+	3, 0,	/* OWND */
+	HB_P_MESSAGE, 12, 0,	/* MENUFOLDERS */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 1,	/* codeblockvar1 */
+	HB_P_ADDINT, 40, 0,	/* 40*/
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 3,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00231 */ HB_P_LINEOFFSET, 15,	/* 28 */
+	HB_P_PUSHSYMNEAR, 13,	/* BOTONES_GENERALES */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 6,	/* OBAR */
+	HB_P_PUSHLOCALNEAR, 1,	/* OWNDPRINCIPAL */
+	HB_P_PUSHLOCALNEAR, 2,	/* OAPP */
+	HB_P_DOSHORT, 3,
+/* 00244 */ HB_P_LINEOFFSET, 18,	/* 31 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHINT, 160, 0,	/* 160 */
+	HB_P_PUSHBYTE, 120,	/* 120 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 179, 0,	/* 179 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 110,	/* 110 */
+	'R', 'e', 'a', 'l', 'i', 'z', 'a', 'd', 'o', ' ', 'g', 'r', 'a', 'c', 'i', 'a', 's', ' ', 'a', ' ', 'l', 'a', ' ', 'c', 'o', 'l', 'a', 'b', 'o', 'r', 'a', 'c', 'i', 'o', 'n', ' ', 'd', 'e', ' ', '(', 'c', ')', ' ', 'F', 'i', 'v', 'e', 'T', 'e', 'c', 'h', ' ', '1', '9', '9', '3', '-', '2', '0', '2', '5', ',', ' ', 'c', 'o', 'n', ' ', 's', 'u', ' ', 'F', 'i', 'v', 'e', 'W', 'i', 'n', ' ', 'f', 'o', 'r', ' ', 'x', 'H', 'a', 'r', 'b', 'o', 'u', 'r', ' ', '2', '5', '.', '0', '6', ' ', '-', ' ', 'J', 'u', 'n', 'e', ' ', '2', '0', '2', '5', ' ', 0, 
+	HB_P_PUSHSTRSHORT, 52,	/* 52 */
+	'A', 'g', 'r', 'a', 'd', 'e', 'c', 'i', 'm', 'i', 'e', 'n', 't', 'o', ' ', 'm', 'u', 'y', ' ', 'e', 's', 'p', 'e', 'c', 'i', 'a', 'l', ' ', 'p', 'a', 'r', 'a', ' ', 'D', '.', ' ', 'A', 'n', 't', 'o', 'n', 'i', 'o', ' ', 'L', 'i', 'n', 'a', 'r', 'e', 's', 0, 
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 6,	/* OBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 16,	/* 16 */
+	'A', 'g', 'r', 'a', 'd', 'e', 'c', 'i', 'm', 'i', 'e', 'n', 't', 'o', 's', 0, 
+	HB_P_PUSHLOCALNEAR, 5,	/* OFONT2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 7,	/* 7 */
+	'C', 'E', 'N', 'T', 'E', 'R', 0, 
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHLONG, 0, 0, 128, 0, 	/* 8388608 */
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_POPLOCALNEAR, 12,	/* OBTN */
+/* 00507 */ HB_P_LINEOFFSET, 24,	/* 37 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 100,	/* 100 */
+	HB_P_ONE,
+	HB_P_PUSHINT, 94, 1,	/* 350 */
+	HB_P_PUSHBYTE, 95,	/* 95 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 8,	/* 8 */
+	'w', 'e', 'b', '.', 'p', 'n', 'g', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 21, 0,	/* 21 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	1, 0,	/* OWNDPRINCIPAL */
+	2, 0,	/* OAPP */
+	HB_P_PUSHSYMNEAR, 16,	/* OPCIONWEB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 14,	/* 14 */
+	'N', 'a', 'v', 'e', 'g', 'a', 'd', 'o', 'r', ' ', 'w', 'e', 'b', 0, 
+	HB_P_PUSHLOCALNEAR, 4,	/* OFONT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'L', 'E', 'F', 'T', 0, 
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_PUSHLOCALREF, 11, 0,	/* OBT */
+	HB_P_ONE,
+	HB_P_ARRAYPOP,
+/* 00615 */ HB_P_LINEOFFSET, 25,	/* 38 */
+	HB_P_MESSAGE, 17, 0,	/* _NROUND */
+	HB_P_PUSHLOCALNEAR, 11,	/* OBT */
+	HB_P_ONE,
+	HB_P_ARRAYPUSH,
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00629 */ HB_P_LINEOFFSET, 28,	/* 41 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHINT, 200, 0,	/* 200 */
+	HB_P_ONE,
+	HB_P_PUSHINT, 94, 1,	/* 350 */
+	HB_P_PUSHBYTE, 95,	/* 95 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	'I', 'M', 'A', 'G', 'E', 'N', '.', 'P', 'N', 'G', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 39, 0,	/* 39 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	2, 0,	/* OAPP */
+	1, 0,	/* OWNDPRINCIPAL */
+	HB_P_PUSHSYMNEAR, 18,	/* VISORIMAGEN */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 16,	/* 16 */
+	'E', 'S', 'T', 'A', 'D', 'I', 'S', 'T', 'I', 'C', 'A', '.', 'j', 'p', 'g', 0, 
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 18,	/* 18 */
+	'V', 'i', 's', 'o', 'r', ' ', 'd', 'e', ' ', 'i', 'm', 'a', 'g', 'e', 'n', 'e', 's', 0, 
+	HB_P_PUSHLOCALNEAR, 4,	/* OFONT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'L', 'E', 'F', 'T', 0, 
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_PUSHLOCALREF, 11, 0,	/* OBT */
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_ARRAYPOP,
+/* 00764 */ HB_P_LINEOFFSET, 29,	/* 42 */
+	HB_P_MESSAGE, 17, 0,	/* _NROUND */
+	HB_P_PUSHLOCALNEAR, 11,	/* OBT */
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_ARRAYPUSH,
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00779 */ HB_P_LINEOFFSET, 32,	/* 45 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHINT, 44, 1,	/* 300 */
+	HB_P_ONE,
+	HB_P_PUSHINT, 94, 1,	/* 350 */
+	HB_P_PUSHBYTE, 95,	/* 95 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 8,	/* 8 */
+	'p', 'd', 'f', '.', 'P', 'N', 'G', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 39, 0,	/* 39 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	2, 0,	/* OAPP */
+	1, 0,	/* OWNDPRINCIPAL */
+	HB_P_PUSHSYMNEAR, 19,	/* PDF2025 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	'n', 'o', 'm', 'b', 'r', 'e', '.', 'p', 'd', 'f', 0, 
+	HB_P_PUSHSTRSHORT, 2,	/* 2 */
+	'1', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FUNCTIONSHORT, 5,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 14,	/* 14 */
+	'V', 'i', 's', 'o', 'r', ' ', 'd', 'e', ' ', 'P', 'D', 'F', 's', 0, 
+	HB_P_PUSHLOCALNEAR, 4,	/* OFONT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'L', 'E', 'F', 'T', 0, 
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_PUSHLOCALREF, 11, 0,	/* OBT */
+	HB_P_PUSHBYTE, 3,	/* 3 */
+	HB_P_ARRAYPOP,
+/* 00907 */ HB_P_LINEOFFSET, 33,	/* 46 */
+	HB_P_MESSAGE, 17, 0,	/* _NROUND */
+	HB_P_PUSHLOCALNEAR, 11,	/* OBT */
+	HB_P_PUSHBYTE, 3,	/* 3 */
+	HB_P_ARRAYPUSH,
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00922 */ HB_P_LINEOFFSET, 36,	/* 49 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHINT, 144, 1,	/* 400 */
+	HB_P_ONE,
+	HB_P_PUSHINT, 94, 1,	/* 350 */
+	HB_P_PUSHBYTE, 95,	/* 95 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 10,	/* 10 */
+	'E', 'M', 'P', 'T', 'Y', '.', 'P', 'N', 'G', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 21, 0,	/* 21 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	2, 0,	/* OAPP */
+	1, 0,	/* OWNDPRINCIPAL */
+	HB_P_PUSHSYMNEAR, 20,	/* NEW */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 17,	/* 17 */
+	'P', 225, 'g', 'i', 'n', 'a', ' ', 'e', 'n', ' ', 'b', 'l', 'a', 'n', 'c', 'o', 0, 
+	HB_P_PUSHLOCALNEAR, 4,	/* OFONT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'L', 'E', 'F', 'T', 0, 
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_PUSHLOCALREF, 11, 0,	/* OBT */
+	HB_P_PUSHBYTE, 4,	/* 4 */
+	HB_P_ARRAYPOP,
+/* 01037 */ HB_P_LINEOFFSET, 37,	/* 50 */
+	HB_P_MESSAGE, 17, 0,	/* _NROUND */
+	HB_P_PUSHLOCALNEAR, 11,	/* OBT */
+	HB_P_PUSHBYTE, 4,	/* 4 */
+	HB_P_ARRAYPUSH,
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 01052 */ HB_P_LINEOFFSET, 40,	/* 53 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHINT, 244, 1,	/* 500 */
+	HB_P_ONE,
+	HB_P_PUSHINT, 94, 1,	/* 350 */
+	HB_P_PUSHBYTE, 95,	/* 95 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	'E', 'M', 'P', 'T', 'Y', '2', '.', 'P', 'N', 'G', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 21, 0,	/* 21 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	2, 0,	/* OAPP */
+	1, 0,	/* OWNDPRINCIPAL */
+	HB_P_PUSHSYMNEAR, 21,	/* NEW2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 20,	/* 20 */
+	'C', 'o', 'n', ' ', 'R', 'i', 'b', 'b', 'o', 'n', ' ', 's', 'u', 'p', 'e', 'r', 'i', 'o', 'r', 0, 
+	HB_P_PUSHLOCALNEAR, 4,	/* OFONT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'L', 'E', 'F', 'T', 0, 
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_PUSHLOCALREF, 11, 0,	/* OBT */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_ARRAYPOP,
+/* 01171 */ HB_P_LINEOFFSET, 41,	/* 54 */
+	HB_P_MESSAGE, 17, 0,	/* _NROUND */
+	HB_P_PUSHLOCALNEAR, 11,	/* OBT */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_ARRAYPUSH,
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 01186 */ HB_P_LINEOFFSET, 44,	/* 57 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHINT, 88, 2,	/* 600 */
+	HB_P_ONE,
+	HB_P_PUSHINT, 94, 1,	/* 350 */
+	HB_P_PUSHBYTE, 95,	/* 95 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	'E', 'M', 'P', 'T', 'Y', '3', '.', 'P', 'N', 'G', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 21, 0,	/* 21 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	2, 0,	/* OAPP */
+	1, 0,	/* OWNDPRINCIPAL */
+	HB_P_PUSHSYMNEAR, 22,	/* NEW3 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 22,	/* 22 */
+	'F', 'o', 'l', 'd', 'e', 'r', ' ', '+', ' ', 'S', 'e', 't', 'C', 'o', 'n', 't', 'r', 'o', 'l', '(', ')', 0, 
+	HB_P_PUSHLOCALNEAR, 4,	/* OFONT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'L', 'E', 'F', 'T', 0, 
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_PUSHLOCALREF, 11, 0,	/* OBT */
+	HB_P_PUSHBYTE, 6,	/* 6 */
+	HB_P_ARRAYPOP,
+/* 01307 */ HB_P_LINEOFFSET, 45,	/* 58 */
+	HB_P_MESSAGE, 17, 0,	/* _NROUND */
+	HB_P_PUSHLOCALNEAR, 11,	/* OBT */
+	HB_P_PUSHBYTE, 6,	/* 6 */
+	HB_P_ARRAYPUSH,
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 01322 */ HB_P_LINEOFFSET, 49,	/* 62 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 23,	/* TIMAGE */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 76,	/* 76 */
+	HB_P_ZERO,
+	HB_P_PUSHINT, 208, 7,	/* 2000 */
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 21,	/* 21 */
+	'L', 'I', 'N', 'E', 'A', '_', 'H', 'O', 'R', 'I', 'Z', 'O', 'N', 'T', 'A', 'L', '.', 'J', 'P', 'G', 0, 
+	HB_P_TRUE,
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 20,
+	HB_P_POP,
+/* 01381 */ HB_P_LINEOFFSET, 51,	/* 64 */
+	HB_P_MESSAGE, 24, 0,	/* ACTIVATE */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 25, 0,	/* BLCLICKED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 26, 0,	/* BRCLICKED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 27, 0,	/* BMOVED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 28, 0,	/* BRESIZED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 29, 0,	/* _BPAINTED */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_PUSHBLOCK, 36, 0,	/* 36 */
+	2, 0,	/* number of local parameters (2) */
+	4, 0,	/* number of local variables (4) */
+	11, 0,	/* OBT */
+	3, 0,	/* OWND */
+	12, 0,	/* OBTN */
+	6, 0,	/* OBAR */
+	HB_P_PUSHSYMNEAR, 30,	/* CENTRA_MENU */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_DOSHORT, 2,
+	HB_P_PUSHSYMNEAR, 31,	/* AGRADECE */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 253,	/* localvar3 */
+	HB_P_PUSHLOCALNEAR, 252,	/* localvar4 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 1,
+	HB_P_MESSAGE, 32, 0,	/* BKEYDOWN */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 33, 0,	/* BINIT */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 34, 0,	/* BLBUTTONUP */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 21,
+	HB_P_POP,
+/* 01496 */ HB_P_LINEOFFSET, 52,	/* 65 */
+	HB_P_MESSAGE, 35, 0,	/* END */
+	HB_P_PUSHLOCALNEAR, 4,	/* OFONT */
+	HB_P_SENDSHORT, 0,
+	HB_P_POP,
+/* 01506 */ HB_P_LINEOFFSET, 53,	/* 66 */
+	HB_P_MESSAGE, 35, 0,	/* END */
+	HB_P_PUSHLOCALNEAR, 5,	/* OFONT2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_POP,
+/* 01516 */ HB_P_LINEOFFSET, 55,	/* 68 */
+	HB_P_PUSHNIL,
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 01521 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC_STATIC( AGRADECE )
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_FRAME, 0, 3,	/* locals, params */
+/* 00003 */ HB_P_BASELINE, 73, 0,	/* 73 */
+	HB_P_MESSAGE, 36, 0,	/* _NWIDTH */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBAR */
+	HB_P_MESSAGE, 37, 0,	/* NWIDTH */
+	HB_P_PUSHLOCALNEAR, 3,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_ADDINT, 254, 255,	/* -2*/
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00024 */ HB_P_LINEOFFSET, 2,	/* 75 */
+	HB_P_MESSAGE, 38, 0,	/* _NLEFT */
+	HB_P_PUSHLOCALNEAR, 1,	/* OBTN */
+	HB_P_MESSAGE, 37, 0,	/* NWIDTH */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBAR */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 37, 0,	/* NWIDTH */
+	HB_P_PUSHLOCALNEAR, 1,	/* OBTN */
+	HB_P_SENDSHORT, 0,
+	HB_P_MINUS,
+	HB_P_ADDINT, 238, 255,	/* -18*/
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00052 */ HB_P_LINEOFFSET, 3,	/* 76 */
+	HB_P_PUSHNIL,
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 00057 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC_STATIC( CENTRA_MENU )
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_FRAME, 1, 3,	/* locals, params */
+/* 00003 */ HB_P_BASELINE, 81, 0,	/* 81 */
+	HB_P_LOCALNEARSETINT, 4, 1, 0,	/* I 1*/
+/* 00010 */ HB_P_LINEOFFSET, 5,	/* 86 */
+	HB_P_LOCALNEARSETINT, 4, 1, 0,	/* I 1*/
+	HB_P_PUSHLOCALNEAR, 4,	/* I */
+	HB_P_PUSHSYMNEAR, 39,	/* LEN */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 1,	/* OBT */
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_LESSEQUAL,
+	HB_P_JUMPFALSENEAR, 45,	/* 45 (abs: 00071) */
+/* 00028 */ HB_P_LINEOFFSET, 6,	/* 87 */
+	HB_P_MESSAGE, 38, 0,	/* _NLEFT */
+	HB_P_PUSHLOCALNEAR, 1,	/* OBT */
+	HB_P_PUSHLOCALNEAR, 4,	/* I */
+	HB_P_ARRAYPUSH,
+	HB_P_MESSAGE, 37, 0,	/* NWIDTH */
+	HB_P_PUSHLOCALNEAR, 2,	/* OWND */
+	HB_P_SENDSHORT, 0,
+	HB_P_MESSAGE, 37, 0,	/* NWIDTH */
+	HB_P_PUSHLOCALNEAR, 1,	/* OBT */
+	HB_P_PUSHLOCALNEAR, 4,	/* I */
+	HB_P_ARRAYPUSH,
+	HB_P_SENDSHORT, 0,
+	HB_P_MINUS,
+	HB_P_ADDINT, 236, 255,	/* -20*/
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_DIVIDE,
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00065 */ HB_P_LINEOFFSET, 7,	/* 88 */
+	HB_P_LOCALNEARINC, 4,	/* I */
+	HB_P_JUMPNEAR, 203,	/* -53 (abs: 00016) */
+/* 00071 */ HB_P_LINEOFFSET, 10,	/* 91 */
+	HB_P_PUSHNIL,
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 00076 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC( BOTONES_GENERALES )
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_FRAME, 5, 3,	/* locals, params */
+/* 00003 */ HB_P_BASELINE, 101, 0,	/* 101 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_ZERO,
+	HB_P_ZERO,
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 14,	/* 14 */
+	'W', '1', '1', '_', 'C', 'L', 'O', 'S', 'E', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 59, 0,	/* 59 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	1, 0,	/* OBAR */
+	2, 0,	/* OWNDPRINCIPAL */
+	HB_P_PUSHSYMNEAR, 39,	/* LEN */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 40, 0,	/* AWND */
+	HB_P_MESSAGE, 41, 0,	/* OWNDCLIENT */
+	HB_P_MESSAGE, 42, 0,	/* OWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_SENDSHORT, 0,
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ONE,
+	HB_P_EQUAL,
+	HB_P_JUMPFALSENEAR, 11,	/* 11 (abs: 00085) */
+	HB_P_MESSAGE, 35, 0,	/* END */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_JUMPNEAR, 14,	/* 14 (abs: 00097) */
+	HB_P_MESSAGE, 35, 0,	/* END */
+	HB_P_MESSAGE, 42, 0,	/* OWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_SENDSHORT, 0,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 1,	/* OBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 15,	/* 15 */
+	'C', 'e', 'r', 'r', 'a', 'r', ' ', 'v', 'e', 'n', 't', 'a', 'n', 'a', 0, 
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_POPLOCALNEAR, 4,	/* OBT1 */
+/* 00145 */ HB_P_LINEOFFSET, 4,	/* 105 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 23,	/* TIMAGE */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_ZERO,
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_ONE,
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 14,	/* 14 */
+	'S', 'E', 'P', 'A', 'R', 'A', 'D', 'O', 'R', '.', 'J', 'P', 'G', 0, 
+	HB_P_TRUE,
+	HB_P_PUSHLOCALNEAR, 1,	/* OBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 20,
+	HB_P_POP,
+/* 00196 */ HB_P_LINEOFFSET, 6,	/* 107 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_ZERO,
+	HB_P_PUSHBYTE, 32,	/* 32 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 17,	/* 17 */
+	'W', '1', '1', '_', 'G', 'O', '_', 'F', 'I', 'R', 'S', 'T', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 22, 0,	/* 22 */
+	1, 0,	/* number of local parameters (1) */
+	1, 0,	/* number of local variables (1) */
+	1, 0,	/* OBAR */
+	HB_P_MESSAGE, 43, 0,	/* GOTOMENU */
+	HB_P_MESSAGE, 42, 0,	/* OWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_SENDSHORT, 0,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 1,	/* OBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 22,	/* 22 */
+	'I', 'r', ' ', 'a', 'l', ' ', 'm', 'e', 'n', 250, ' ', '/', ' ', 's', 'o', 'l', 'a', 'p', 'a', ' ', '1', 0, 
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_POPLOCALNEAR, 5,	/* OBT2 */
+/* 00311 */ HB_P_LINEOFFSET, 7,	/* 108 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_ZERO,
+	HB_P_PUSHBYTE, 62,	/* 62 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 17,	/* 17 */
+	'W', '1', '1', '_', 'M', 'D', 'I', '_', 'L', 'E', 'F', 'T', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 24, 0,	/* 24 */
+	1, 0,	/* number of local parameters (1) */
+	1, 0,	/* number of local variables (1) */
+	1, 0,	/* OBAR */
+	HB_P_MESSAGE, 44, 0,	/* MOVER_VENTANAS_NO_VISIBLES */
+	HB_P_MESSAGE, 42, 0,	/* OWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_PUSHBYTE, 255,	/* -1 */
+	HB_P_SENDSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 1,	/* OBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 29,	/* 29 */
+	'M', 'o', 'v', 'e', 'r', ' ', 'v', 'e', 'n', 't', 'a', 'n', 'a', ' ', 'a', ' ', 'l', 'a', ' ', 'i', 'z', 'q', 'u', 'i', 'e', 'r', 'd', 'a', 0, 
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_POPLOCALNEAR, 6,	/* OBT3 */
+/* 00435 */ HB_P_LINEOFFSET, 8,	/* 109 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_ZERO,
+	HB_P_PUSHBYTE, 92,	/* 92 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 18,	/* 18 */
+	'W', '1', '1', '_', 'M', 'D', 'I', '_', 'R', 'I', 'G', 'H', 'T', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 23, 0,	/* 23 */
+	1, 0,	/* number of local parameters (1) */
+	1, 0,	/* number of local variables (1) */
+	1, 0,	/* OBAR */
+	HB_P_MESSAGE, 44, 0,	/* MOVER_VENTANAS_NO_VISIBLES */
+	HB_P_MESSAGE, 42, 0,	/* OWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_ONE,
+	HB_P_SENDSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 1,	/* OBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 27,	/* 27 */
+	'M', 'o', 'v', 'e', 'r', ' ', 'v', 'e', 'n', 't', 'a', 'n', 'a', ' ', 'a', ' ', 'l', 'a', ' ', 'd', 'e', 'r', 'e', 'c', 'h', 'a', 0, 
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_POPLOCALNEAR, 7,	/* OBT4 */
+/* 00557 */ HB_P_LINEOFFSET, 9,	/* 110 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 14,	/* TBTNBMP */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_ZERO,
+	HB_P_PUSHBYTE, 122,	/* 122 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 15,	/* 15 */
+	'W', '1', '1', '_', 'S', 'E', 'L', 'E', 'C', 'T', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 30, 0,	/* 30 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	1, 0,	/* OBAR */
+	8, 0,	/* OBT5 */
+	HB_P_MESSAGE, 12, 0,	/* MENUFOLDERS */
+	HB_P_MESSAGE, 42, 0,	/* OWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_ZERO,
+	HB_P_PUSHINT, 152, 0,	/* 152 */
+	HB_P_SENDSHORT, 3,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 1,	/* OBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 14,	/* 14 */
+	'M', 'e', 'n', 'u', ' ', 'v', 'e', 'n', 't', 'a', 'n', 'a', 's', 0, 
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 35,
+	HB_P_POPLOCALNEAR, 8,	/* OBT5 */
+/* 00670 */ HB_P_LINEOFFSET, 11,	/* 112 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 23,	/* TIMAGE */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_ZERO,
+	HB_P_PUSHINT, 153, 0,	/* 153 */
+	HB_P_ONE,
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 14,	/* 14 */
+	'S', 'E', 'P', 'A', 'R', 'A', 'D', 'O', 'R', '.', 'J', 'P', 'G', 0, 
+	HB_P_TRUE,
+	HB_P_PUSHLOCALNEAR, 1,	/* OBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 20,
+	HB_P_POP,
+/* 00722 */ HB_P_LINEOFFSET, 14,	/* 115 */
+	HB_P_PUSHNIL,
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 00727 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC( CREA_RIBBON2 )
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_FRAME, 53, 3,	/* locals, params */
+/* 00003 */ HB_P_BASELINE, 153, 0,	/* 153 */
+	HB_P_TRUE,
+	HB_P_POPLOCALNEAR, 49,	/* LVAL1 */
+/* 00009 */ HB_P_LINEOFFSET, 3,	/* 156 */
+	HB_P_PUSHDOUBLE, 0, 0, 0, 0, 0, 0, 224, 63, 10, 1,	/* 0.5, 10, 1 */
+	HB_P_PUSHLONG, 69, 124, 188, 0, 	/* 12352581 */
+	HB_P_PUSHLONG, 41, 93, 171, 0, 	/* 11230505 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_PUSHDOUBLE, 0, 0, 0, 0, 0, 0, 224, 63, 10, 1,	/* 0.5, 10, 1 */
+	HB_P_PUSHLONG, 26, 64, 136, 0, 	/* 8929306 */
+	HB_P_PUSHLONG, 56, 135, 191, 0, 	/* 12551992 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 2, 0,	/* 2 */
+	HB_P_POPLOCALNEAR, 54,	/* ACLRMENU1 */
+/* 00064 */ HB_P_LINEOFFSET, 5,	/* 158 */
+	HB_P_PUSHDOUBLE, 0, 0, 0, 0, 0, 0, 224, 63, 10, 1,	/* 0.5, 10, 1 */
+	HB_P_PUSHLONG, 123, 178, 236, 0, 	/* 15512187 */
+	HB_P_PUSHLONG, 71, 126, 205, 0, 	/* 13467207 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_PUSHDOUBLE, 0, 0, 0, 0, 0, 0, 224, 63, 10, 1,	/* 0.5, 10, 1 */
+	HB_P_PUSHLONG, 17, 78, 175, 0, 	/* 11488785 */
+	HB_P_PUSHLONG, 128, 225, 255, 0, 	/* 16769408 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 2, 0,	/* 2 */
+	HB_P_POPLOCALNEAR, 55,	/* ACLRMENU2 */
+/* 00119 */ HB_P_LINEOFFSET, 7,	/* 160 */
+	HB_P_PUSHSTRSHORT, 16,	/* 16 */
+	' ', 'C', 'o', 'n', 'f', 'i', 'g', 'u', 'r', 'a', 'c', 'i', 'o', 'n', ' ', 0, 
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	' ', 'F', 'i', 'c', 'h', 'e', 'r', 'o', 's', ' ', 0, 
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	' ', 'I', 'n', 'f', 'o', 'r', 'm', 'e', 's', ' ', 0, 
+	HB_P_PUSHSTRSHORT, 8,	/* 8 */
+	' ', 'A', 'y', 'u', 'd', 'a', ' ', 0, 
+	HB_P_ARRAYGEN, 4, 0,	/* 4 */
+	HB_P_POPLOCALNEAR, 56,	/* ADLGS */
+/* 00180 */ HB_P_LINEOFFSET, 10,	/* 163 */
+	HB_P_PUSHSYMNEAR, 46,	/* MENUBEGIN */
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 48,
+	HB_P_POPLOCALNEAR, 5,	/* OMENU */
+/* 00237 */ HB_P_LINEOFFSET, 11,	/* 164 */
+	HB_P_PUSHSYMNEAR, 47,	/* MENUADDITEM */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 10,	/* 10 */
+	'S', 't', 'y', 'l', 'e', ' ', 'S', 'e', 't', 0, 
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 27,	/* 27 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 't', 'y', 'l', 'e', 's', 'e', 't', '1', '6', '1', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_DOSHORT, 47,
+/* 00330 */ HB_P_LINEOFFSET, 12,	/* 165 */
+	HB_P_PUSHSYMNEAR, 47,	/* MENUADDITEM */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 7,	/* 7 */
+	'C', 'o', 'l', 'o', 'r', 's', 0, 
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_DOSHORT, 47,
+/* 00392 */ HB_P_LINEOFFSET, 13,	/* 166 */
+	HB_P_PUSHSYMNEAR, 47,	/* MENUADDITEM */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'F', 'o', 'n', 't', 0, 
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_FALSE,
+	HB_P_DOSHORT, 47,
+/* 00452 */ HB_P_LINEOFFSET, 14,	/* 167 */
+	HB_P_PUSHSYMNEAR, 48,	/* MENUEND */
+	HB_P_PUSHNIL,
+	HB_P_DOSHORT, 0,
+/* 00459 */ HB_P_LINEOFFSET, 18,	/* 171 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 49,	/* TRIBBONBAR */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHLOCALNEAR, 1,	/* OWND */
+	HB_P_PUSHLOCALNEAR, 56,	/* ADLGS */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 140, 0,	/* 140 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_ONE,
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 1, 0,	/* 1 */
+	HB_P_PUSHBLOCK, 58, 0,	/* 58 */
+	1, 0,	/* number of local parameters (1) */
+	1, 0,	/* number of local variables (1) */
+	4, 0,	/* ORBAR */
+	HB_P_PUSHLOCALNEAR, 1,	/* codeblockvar1 */
+	HB_P_MESSAGE, 50, 0,	/* NSTART */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_EXACTLYEQUAL,
+	HB_P_JUMPFALSENEAR, 21,	/* 21 (abs: 00559) */
+	HB_P_ONE,
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 1, 0,	/* 1 */
+	HB_P_JUMPNEAR, 19,	/* 19 (abs: 00576) */
+	HB_P_ONE,
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_PUSHLONG, 240, 240, 240, 0, 	/* 15790320 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 1, 0,	/* 1 */
+	HB_P_ENDBLOCK,
+	HB_P_ONE,
+	HB_P_PUSHLONG, 178, 178, 178, 0, 	/* 11711154 */
+	HB_P_PUSHLONG, 178, 178, 178, 0, 	/* 11711154 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 1, 0,	/* 1 */
+	HB_P_ONE,
+	HB_P_PUSHLONG, 178, 178, 178, 0, 	/* 11711154 */
+	HB_P_PUSHLONG, 178, 178, 178, 0, 	/* 11711154 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 1, 0,	/* 1 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 21,
+	HB_P_POPLOCALNEAR, 4,	/* ORBAR */
+/* 00620 */ HB_P_LINEOFFSET, 24,	/* 177 */
+	HB_P_PUSHSYMNEAR, 51,	/* AFILL */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 52, 0,	/* ACLRTABTXT */
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_SENDSHORT, 0,
+	HB_P_PUSHBLOCK, 84, 0,	/* 84 */
+	2, 0,	/* number of local parameters (2) */
+	1, 0,	/* number of local variables (1) */
+	4, 0,	/* ORBAR */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_MESSAGE, 53, 0,	/* NOPTION */
+	HB_P_PUSHLOCALNEAR, 1,	/* codeblockvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_EXACTLYEQUAL,
+	HB_P_JUMPFALSENEAR, 5,	/* 5 (abs: 00656) */
+	HB_P_ZERO,
+	HB_P_JUMPNEAR, 61,	/* 61 (abs: 00715) */
+	HB_P_MESSAGE, 54, 0,	/* NOVERPROMPT */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHSYMNEAR, 55,	/* SCREENTOCLIENT */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 56, 0,	/* HWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_PUSHSYMNEAR, 57,	/* GETCURSORPOS */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_ONE,
+	HB_P_ARRAYPUSH,
+	HB_P_PUSHSYMNEAR, 55,	/* SCREENTOCLIENT */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 56, 0,	/* HWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_PUSHSYMNEAR, 57,	/* GETCURSORPOS */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_FUNCTIONSHORT, 2,
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_ARRAYPUSH,
+	HB_P_SENDSHORT, 2,
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_EXACTLYEQUAL,
+	HB_P_JUMPFALSENEAR, 5,	/* 5 (abs: 00710) */
+	HB_P_ZERO,
+	HB_P_JUMPNEAR, 7,	/* 7 (abs: 00715) */
+	HB_P_PUSHLONG, 128, 128, 128, 0, 	/* 8421504 */
+	HB_P_ENDBLOCK,
+	HB_P_DOSHORT, 2,
+/* 00718 */ HB_P_LINEOFFSET, 30,	/* 183 */
+	HB_P_PUSHSYMNEAR, 58,	/* BACKSTAGE */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_DOSHORT, 1,
+/* 00727 */ HB_P_LINEOFFSET, 32,	/* 185 */
+	HB_P_MESSAGE, 59, 0,	/* _NLEFTMARGIN */
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_PUSHBYTE, 120,	/* 120 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00739 */ HB_P_LINEOFFSET, 33,	/* 186 */
+	HB_P_MESSAGE, 60, 0,	/* CALCPOS */
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_SENDSHORT, 0,
+	HB_P_POP,
+/* 00749 */ HB_P_LINEOFFSET, 37,	/* 190 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 61,	/* TRBTN */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 6,	/* 6 */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 14,	/* 14 */
+	'w', '1', '1', '_', 'c', 'l', 'o', 's', 'e', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHBLOCK, 17, 0,	/* 17 */
+	1, 0,	/* number of local parameters (1) */
+	1, 0,	/* number of local variables (1) */
+	1, 0,	/* OWND */
+	HB_P_MESSAGE, 35, 0,	/* END */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_SENDSHORT, 7,
+	HB_P_POPLOCALNEAR, 50,	/* OTBTN0 */
+/* 00804 */ HB_P_LINEOFFSET, 38,	/* 191 */
+	HB_P_MESSAGE, 62, 0,	/* _AGRADIANT */
+	HB_P_PUSHLOCALNEAR, 50,	/* OTBTN0 */
+	HB_P_PUSHDOUBLE, 51, 51, 51, 51, 51, 51, 211, 63, 10, 1,	/* 0.3, 10, 1 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_PUSHDOUBLE, 102, 102, 102, 102, 102, 102, 230, 63, 10, 1,	/* 0.7, 10, 1 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 2, 0,	/* 2 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00865 */ HB_P_LINEOFFSET, 39,	/* 192 */
+	HB_P_MESSAGE, 63, 0,	/* _CTOOLTIP */
+	HB_P_PUSHLOCALNEAR, 50,	/* OTBTN0 */
+	HB_P_PUSHSTRSHORT, 7,	/* 7 */
+	'C', 'e', 'r', 'r', 'a', 'r', 0, 
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00884 */ HB_P_LINEOFFSET, 41,	/* 194 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 61,	/* TRBTN */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 6,	/* 6 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 29,	/* 29 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, '1', '6', 'x', '1', '6', 92, 'v', 'a', 'r', 's', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHBLOCK, 27, 0,	/* 27 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 64,	/* MSGALERT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 12,	/* 12 */
+	'o', 't', 'r', 'a', ' ', 'o', 'p', 'c', 'i', 'o', 'n', 0, 
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_SENDSHORT, 7,
+	HB_P_POPLOCALNEAR, 51,	/* OTBTN1 */
+/* 00964 */ HB_P_LINEOFFSET, 42,	/* 195 */
+	HB_P_MESSAGE, 62, 0,	/* _AGRADIANT */
+	HB_P_PUSHLOCALNEAR, 51,	/* OTBTN1 */
+	HB_P_PUSHDOUBLE, 51, 51, 51, 51, 51, 51, 211, 63, 10, 1,	/* 0.3, 10, 1 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_PUSHDOUBLE, 102, 102, 102, 102, 102, 102, 230, 63, 10, 1,	/* 0.7, 10, 1 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 2, 0,	/* 2 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 01025 */ HB_P_LINEOFFSET, 43,	/* 196 */
+	HB_P_MESSAGE, 63, 0,	/* _CTOOLTIP */
+	HB_P_PUSHLOCALNEAR, 51,	/* OTBTN1 */
+	HB_P_PUSHSTRSHORT, 7,	/* 7 */
+	'V', 'e', 'n', 't', 'a', 's', 0, 
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 01044 */ HB_P_LINEOFFSET, 45,	/* 198 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 61,	/* TRBTN */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHBYTE, 6,	/* 6 */
+	HB_P_PUSHBYTE, 80,	/* 80 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 30,	/* 30 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, '1', '6', 'x', '1', '6', 92, 'f', 'a', 'c', 'e', 's', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHBLOCK, 24, 0,	/* 24 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 64,	/* MSGALERT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'o', 'p', 'c', 'i', 'o', 'n', ' ', '2', 0, 
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_SENDSHORT, 7,
+	HB_P_POPLOCALNEAR, 53,	/* OTBTN3 */
+/* 01122 */ HB_P_LINEOFFSET, 46,	/* 199 */
+	HB_P_MESSAGE, 62, 0,	/* _AGRADIANT */
+	HB_P_PUSHLOCALNEAR, 53,	/* OTBTN3 */
+	HB_P_PUSHDOUBLE, 51, 51, 51, 51, 51, 51, 211, 63, 10, 1,	/* 0.3, 10, 1 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_PUSHDOUBLE, 102, 102, 102, 102, 102, 102, 230, 63, 10, 1,	/* 0.7, 10, 1 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_PUSHLONG, 218, 218, 218, 0, 	/* 14342874 */
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 2, 0,	/* 2 */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 01183 */ HB_P_LINEOFFSET, 47,	/* 200 */
+	HB_P_MESSAGE, 63, 0,	/* _CTOOLTIP */
+	HB_P_PUSHLOCALNEAR, 53,	/* OTBTN3 */
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'C', 'l', 'i', 'e', 'n', 't', 'e', 's', 0, 
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 01204 */ HB_P_LINEOFFSET, 49,	/* 202 */
+	HB_P_MESSAGE, 65, 0,	/* ADDGROUP */
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_PUSHINT, 130, 0,	/* 130 */
+	HB_P_PUSHSTRSHORT, 10,	/* 10 */
+	'C', 'l', 'i', 'p', 'b', 'o', 'a', 'r', 'd', 0, 
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 6,
+	HB_P_POPLOCALNEAR, 6,	/* OGR */
+/* 01234 */ HB_P_LINEOFFSET, 51,	/* 204 */
+	HB_P_MESSAGE, 65, 0,	/* ADDGROUP */
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_PUSHINT, 205, 0,	/* 205 */
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'F', 'o', 'n', 't', 0, 
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 6,
+	HB_P_POPLOCALNEAR, 7,	/* OGR1 */
+/* 01259 */ HB_P_LINEOFFSET, 53,	/* 206 */
+	HB_P_MESSAGE, 65, 0,	/* ADDGROUP */
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_PUSHINT, 215, 0,	/* 215 */
+	HB_P_PUSHSTRSHORT, 10,	/* 10 */
+	'P', 'a', 'r', 'a', 'g', 'r', 'a', 'p', 'h', 0, 
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 6,
+	HB_P_POPLOCALNEAR, 8,	/* OGR2 */
+/* 01289 */ HB_P_LINEOFFSET, 55,	/* 208 */
+	HB_P_MESSAGE, 65, 0,	/* ADDGROUP */
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_PUSHBYTE, 75,	/* 75 */
+	HB_P_PUSHSTRSHORT, 7,	/* 7 */
+	'S', 't', 'y', 'l', 'e', 's', 0, 
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 23,	/* 23 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 't', 'y', 'l', 'e', '1', '6', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 6,
+	HB_P_POPLOCALNEAR, 9,	/* OGR3 */
+/* 01339 */ HB_P_LINEOFFSET, 57,	/* 210 */
+	HB_P_MESSAGE, 65, 0,	/* ADDGROUP */
+	HB_P_PUSHLOCALNEAR, 4,	/* ORBAR */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 8,	/* 8 */
+	'E', 'd', 'i', 't', 'i', 'n', 'g', 0, 
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 6,
+	HB_P_POPLOCALNEAR, 10,	/* OGR4 */
+/* 01365 */ HB_P_LINEOFFSET, 60,	/* 213 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 6,	/* OGR */
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHBYTE, 65,	/* 65 */
+	HB_P_PUSHBYTE, 50,	/* 50 */
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'a', 's', 't', 'e', 0, 
+	HB_P_PUSHBLOCK, 18, 0,	/* 18 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 3,	/* 3 */
+	'h', 'e', 0, 
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	'S', 'P', 'L', 'I', 'T', 'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 26,	/* 26 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'P', 'A', 'S', 'T', 'E', '3', '2', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 12,	/* OBTN1 */
+/* 01465 */ HB_P_LINEOFFSET, 64,	/* 217 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 6,	/* OGR */
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHBYTE, 55,	/* 55 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 60,	/* 60 */
+	HB_P_PUSHSTRSHORT, 4,	/* 4 */
+	'C', 'u', 't', 0, 
+	HB_P_PUSHBLOCK, 19, 0,	/* 19 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 4,	/* 4 */
+	'C', 'u', 't', 0, 
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 24,	/* 24 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'c', 'u', 't', '1', '6', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'M', 'O', 'S', 'T', 'L', 'E', 'F', 'T', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 13,	/* OBTN2 */
+/* 01560 */ HB_P_LINEOFFSET, 68,	/* 221 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 6,	/* OGR */
+	HB_P_PUSHBYTE, 24,	/* 24 */
+	HB_P_PUSHBYTE, 55,	/* 55 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 65,	/* 65 */
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'C', 'o', 'p', 'y', 0, 
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'C', 'o', 'p', 'y', 0, 
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 25,	/* 25 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'c', 'o', 'p', 'y', '1', '6', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'M', 'O', 'S', 'T', 'L', 'E', 'F', 'T', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 14,	/* OBTN3 */
+/* 01658 */ HB_P_LINEOFFSET, 72,	/* 225 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 6,	/* OGR */
+	HB_P_PUSHBYTE, 46,	/* 46 */
+	HB_P_PUSHBYTE, 55,	/* 55 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 70,	/* 70 */
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'a', 's', 't', 'e', 0, 
+	HB_P_PUSHBLOCK, 21, 0,	/* 21 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'a', 's', 't', 'e', 0, 
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 26,	/* 26 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'p', 'a', 's', 't', 'e', '1', '6', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'M', 'O', 'S', 'T', 'L', 'E', 'F', 'T', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 15,	/* OBTN4 */
+/* 01759 */ HB_P_LINEOFFSET, 75,	/* 228 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 25, 0,	/* 25 */
+	1, 0,	/* number of local parameters (1) */
+	1, 0,	/* number of local variables (1) */
+	16, 0,	/* OBTN5 */
+	HB_P_MESSAGE, 67, 0,	/* _LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_MESSAGE, 68, 0,	/* LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_NOT,
+	HB_P_SENDSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 25,	/* 25 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'b', 'o', 'l', 'd', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 16,	/* OBTN5 */
+/* 01846 */ HB_P_LINEOFFSET, 78,	/* 231 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 30,	/* 30 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 25, 0,	/* 25 */
+	1, 0,	/* number of local parameters (1) */
+	1, 0,	/* number of local variables (1) */
+	17, 0,	/* OBTN6 */
+	HB_P_MESSAGE, 67, 0,	/* _LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_MESSAGE, 68, 0,	/* LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_NOT,
+	HB_P_SENDSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 27,	/* 27 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'i', 't', 'a', 'l', 'i', 'c', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 17,	/* OBTN6 */
+/* 01935 */ HB_P_LINEOFFSET, 80,	/* 233 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 55,	/* 55 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 30,	/* 30 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'u', 'n', 'd', 'e', 'r', 'l', 'i', 'n', 'e', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 18,	/* OBTN7 */
+/* 02010 */ HB_P_LINEOFFSET, 83,	/* 236 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 90,	/* 90 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 25, 0,	/* 25 */
+	1, 0,	/* number of local parameters (1) */
+	1, 0,	/* number of local variables (1) */
+	19, 0,	/* OBTN8 */
+	HB_P_MESSAGE, 67, 0,	/* _LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_MESSAGE, 68, 0,	/* LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_NOT,
+	HB_P_SENDSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 31,	/* 31 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 't', 'r', 'i', 'k', 'e', 't', 'h', 'r', 'u', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 19,	/* OBTN8 */
+/* 02103 */ HB_P_LINEOFFSET, 87,	/* 240 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 115,	/* 115 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 44, 0,	/* 44 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	20, 0,	/* OBTN9 */
+	21, 0,	/* OBTN10 */
+	HB_P_MESSAGE, 67, 0,	/* _LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_MESSAGE, 68, 0,	/* LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_NOT,
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+	HB_P_MESSAGE, 67, 0,	/* _LSELECTED */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FALSE,
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+	HB_P_MESSAGE, 69, 0,	/* REFRESH */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 29,	/* 29 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 'u', 'b', 'i', 'n', 'd', 'e', 'x', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 20,	/* OBTN9 */
+/* 02213 */ HB_P_LINEOFFSET, 90,	/* 243 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHINT, 140, 0,	/* 140 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 44, 0,	/* 44 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	21, 0,	/* OBTN10 */
+	20, 0,	/* OBTN9 */
+	HB_P_MESSAGE, 67, 0,	/* _LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_MESSAGE, 68, 0,	/* LSELECTED */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_NOT,
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+	HB_P_MESSAGE, 67, 0,	/* _LSELECTED */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_FALSE,
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+	HB_P_MESSAGE, 69, 0,	/* REFRESH */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 31,	/* 31 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 'u', 'p', 'e', 'r', 'i', 'n', 'd', 'e', 'x', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 21,	/* OBTN10 */
+/* 02326 */ HB_P_LINEOFFSET, 92,	/* 245 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHINT, 165, 0,	/* 165 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 27,	/* 27 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'c', 'a', 's', 'i', 'n', 'g', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 22,	/* OBTN11 */
+/* 02399 */ HB_P_LINEOFFSET, 95,	/* 248 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 28,	/* 28 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'h', 'i', 'l', 'i', 'g', 'h', 't', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 22,	/* OBTN11 */
+/* 02472 */ HB_P_LINEOFFSET, 97,	/* 250 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 30,	/* 30 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'f', 'o', 'n', 't', 'c', 'o', 'l', 'o', 'r', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 23,	/* OBTN12 */
+/* 02547 */ HB_P_LINEOFFSET, 99,	/* 252 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 100,	/* 100 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 37,	/* 37 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'f', 'o', 'n', 't', 's', 'i', 'z', 'e', 'i', 'n', 'c', 'r', 'e', 'a', 's', 'e', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 24,	/* OBTN13 */
+/* 02622 */ HB_P_LINEOFFSET, 102,	/* 255 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 125,	/* 125 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 37,	/* 37 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'f', 'o', 'n', 't', 's', 'i', 'z', 'e', 'd', 'e', 'c', 'r', 'e', 'a', 's', 'e', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 25,	/* OBTN14 */
+/* 02697 */ HB_P_LINEOFFSET, 105,	/* 258 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHINT, 175, 0,	/* 175 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 26,	/* 26 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 't', 'y', 'l', 'e', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 27,	/* OBTN16 */
+/* 02762 */ HB_P_LINEOFFSET, 108,	/* 261 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 7,	/* OGR1 */
+	HB_P_PUSHBYTE, 64,	/* 64 */
+	HB_P_PUSHBYTE, 70,	/* 70 */
+	HB_P_PUSHBYTE, 18,	/* 18 */
+	HB_P_PUSHBYTE, 85,	/* 85 */
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'C', 'h', 'e', 'c', 'k', 'b', 'o', 'x', 0, 
+	HB_P_PUSHBLOCK, 81, 0,	/* 81 */
+	1, 0,	/* number of local parameters (1) */
+	2, 0,	/* number of local variables (2) */
+	49, 0,	/* LVAL1 */
+	48, 0,	/* OCHK1 */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_NOT,
+	HB_P_POPLOCALNEAR, 255,	/* localvar1 */
+	HB_P_MESSAGE, 70, 0,	/* SETFILE */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_JUMPFALSENEAR, 29,	/* 29 (abs: 02840) */
+	HB_P_PUSHSTRSHORT, 23,	/* 23 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'c', 'h', 'e', 'c', 'k', 'o', 'n', '.', 'b', 'm', 'p', 0, 
+	HB_P_JUMPNEAR, 28,	/* 28 (abs: 02866) */
+	HB_P_PUSHSTRSHORT, 24,	/* 24 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'c', 'h', 'e', 'c', 'k', 'o', 'f', 'f', '.', 'b', 'm', 'p', 0, 
+	HB_P_SENDSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 26,	/* 26 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'c', 'h', 'e', 'c', 'k', 'o', 'n', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_FALSE,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'M', 'O', 'S', 'T', 'L', 'E', 'F', 'T', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 48,	/* OCHK1 */
+/* 02926 */ HB_P_LINEOFFSET, 111,	/* 264 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 34,	/* 34 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'u', 'n', 'o', 'r', 'd', 'e', 'r', 'e', 'd', 'l', 'i', 's', 't', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 28,	/* OBTN17 */
+/* 03005 */ HB_P_LINEOFFSET, 113,	/* 266 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 32,	/* 32 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'o', 'r', 'd', 'e', 'r', 'e', 'd', 'l', 'i', 's', 't', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 29,	/* OBTN18 */
+/* 03082 */ HB_P_LINEOFFSET, 116,	/* 269 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 75,	/* 75 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 35,	/* 35 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'm', 'u', 'l', 't', 'i', 'l', 'e', 'v', 'e', 'l', 'l', 'i', 's', 't', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 5,	/* OMENU */
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 30,	/* OBTN19 */
+/* 03163 */ HB_P_LINEOFFSET, 119,	/* 272 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHBYTE, 110,	/* 110 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 32, 0,	/* 32 */
+	1, 0,	/* number of local parameters (1) */
+	4, 0,	/* number of local variables (4) */
+	31, 0,	/* OBTN20 */
+	32, 0,	/* OBTN21 */
+	33, 0,	/* OBTN22 */
+	34, 0,	/* OBTN23 */
+	HB_P_PUSHSYMNEAR, 71,	/* CHANGESELECT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_PUSHLOCALNEAR, 253,	/* localvar3 */
+	HB_P_PUSHLOCALNEAR, 252,	/* localvar4 */
+	HB_P_ARRAYGEN, 4, 0,	/* 4 */
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 34,	/* 34 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 't', 'e', 'x', 't', 'a', 'l', 'i', 'g', 'n', 'l', 'e', 'f', 't', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 31,	/* OBTN20 */
+/* 03266 */ HB_P_LINEOFFSET, 122,	/* 275 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHINT, 135, 0,	/* 135 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 32, 0,	/* 32 */
+	1, 0,	/* number of local parameters (1) */
+	4, 0,	/* number of local variables (4) */
+	32, 0,	/* OBTN21 */
+	31, 0,	/* OBTN20 */
+	33, 0,	/* OBTN22 */
+	34, 0,	/* OBTN23 */
+	HB_P_PUSHSYMNEAR, 71,	/* CHANGESELECT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_PUSHLOCALNEAR, 253,	/* localvar3 */
+	HB_P_PUSHLOCALNEAR, 252,	/* localvar4 */
+	HB_P_ARRAYGEN, 4, 0,	/* 4 */
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 36,	/* 36 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 't', 'e', 'x', 't', 'a', 'l', 'i', 'g', 'n', 'c', 'e', 'n', 't', 'e', 'r', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 32,	/* OBTN21 */
+/* 03372 */ HB_P_LINEOFFSET, 125,	/* 278 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHINT, 160, 0,	/* 160 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 32, 0,	/* 32 */
+	1, 0,	/* number of local parameters (1) */
+	4, 0,	/* number of local variables (4) */
+	33, 0,	/* OBTN22 */
+	32, 0,	/* OBTN21 */
+	31, 0,	/* OBTN20 */
+	34, 0,	/* OBTN23 */
+	HB_P_PUSHSYMNEAR, 71,	/* CHANGESELECT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_PUSHLOCALNEAR, 253,	/* localvar3 */
+	HB_P_PUSHLOCALNEAR, 252,	/* localvar4 */
+	HB_P_ARRAYGEN, 4, 0,	/* 4 */
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 35,	/* 35 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 't', 'e', 'x', 't', 'a', 'l', 'i', 'g', 'n', 'r', 'i', 'g', 'h', 't', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 33,	/* OBTN22 */
+/* 03477 */ HB_P_LINEOFFSET, 128,	/* 281 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 10,	/* 10 */
+	HB_P_PUSHINT, 185, 0,	/* 185 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 32, 0,	/* 32 */
+	1, 0,	/* number of local parameters (1) */
+	4, 0,	/* number of local variables (4) */
+	34, 0,	/* OBTN23 */
+	32, 0,	/* OBTN21 */
+	33, 0,	/* OBTN22 */
+	31, 0,	/* OBTN20 */
+	HB_P_PUSHSYMNEAR, 71,	/* CHANGESELECT */
+	HB_P_PUSHNIL,
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_PUSHLOCALNEAR, 254,	/* localvar2 */
+	HB_P_PUSHLOCALNEAR, 253,	/* localvar3 */
+	HB_P_PUSHLOCALNEAR, 252,	/* localvar4 */
+	HB_P_ARRAYGEN, 4, 0,	/* 4 */
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 37,	/* 37 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 't', 'e', 'x', 't', 'a', 'l', 'i', 'g', 'n', 'j', 'u', 's', 't', 'i', 'f', 'y', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 34,	/* OBTN23 */
+/* 03584 */ HB_P_LINEOFFSET, 131,	/* 284 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 25,	/* 25 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'f', 'i', 'l', 'l', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 35,	/* OBTN24 */
+/* 03654 */ HB_P_LINEOFFSET, 133,	/* 286 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 35,	/* 35 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 33,	/* 33 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'b', 'o', 'r', 'd', 'e', 'r', 'b', 'o', 't', 't', 'o', 'm', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 36,	/* OBTN25 */
+/* 03725 */ HB_P_LINEOFFSET, 135,	/* 288 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 80,	/* 80 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 35,	/* 35 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'i', 'n', 'd', 'e', 'n', 't', 'd', 'e', 'c', 'r', 'e', 'a', 's', 'e', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 37,	/* OBTN26 */
+/* 03798 */ HB_P_LINEOFFSET, 137,	/* 290 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHBYTE, 105,	/* 105 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 35,	/* 35 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'i', 'n', 'd', 'e', 'n', 't', 'i', 'n', 'c', 'r', 'e', 'a', 's', 'e', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 38,	/* OBTN27 */
+/* 03871 */ HB_P_LINEOFFSET, 139,	/* 292 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHINT, 135, 0,	/* 135 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 25,	/* 25 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 'o', 'r', 't', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 39,	/* OBTN28 */
+/* 03935 */ HB_P_LINEOFFSET, 141,	/* 294 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHINT, 160, 0,	/* 160 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 37,	/* 37 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'p', 'a', 'r', 'a', 'g', 'r', 'a', 'p', 'h', 's', 'p', 'a', 'c', 'i', 'n', 'g', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 40,	/* OBTN29 */
+/* 04011 */ HB_P_LINEOFFSET, 143,	/* 296 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 8,	/* OGR2 */
+	HB_P_PUSHBYTE, 40,	/* 40 */
+	HB_P_PUSHINT, 185, 0,	/* 185 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 25,	/* 25 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 35,	/* 35 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'i', 'n', 'v', 'i', 's', 'i', 'b', 'l', 'e', 'c', 'h', 'a', 'r', 's', '1', '6', '.', 'b', 'm', 'p', 0, 
+	HB_P_TRUE,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 41,	/* OBTN30 */
+/* 04085 */ HB_P_LINEOFFSET, 146,	/* 299 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 9,	/* OGR3 */
+	HB_P_PUSHBYTE, 3,	/* 3 */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHBYTE, 75,	/* 75 */
+	HB_P_PUSHBYTE, 65,	/* 65 */
+	HB_P_PUSHSTRSHORT, 15,	/* 15 */
+	'C', 'h', 'a', 'n', 'g', 'e', 13, 10, 'S', 't', 'y', 'l', 'e', 's', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	'S', 'P', 'L', 'I', 'T', 'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 32,	/* 32 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 't', 'y', 'l', 'e', 'c', 'h', 'a', 'n', 'g', 'e', '3', '2', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 4,	/* 4 */
+	'T', 'O', 'P', 0, 
+	HB_P_PUSHLOCALNEAR, 5,	/* OMENU */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 42,	/* OBTN31 */
+/* 04189 */ HB_P_LINEOFFSET, 149,	/* 302 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 10,	/* OGR4 */
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHBYTE, 5,	/* 5 */
+	HB_P_PUSHBYTE, 65,	/* 65 */
+	HB_P_PUSHBYTE, 50,	/* 50 */
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'F', 'i', 'n', 'd', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 11,	/* 11 */
+	'S', 'P', 'L', 'I', 'T', 'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 25,	/* 25 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'f', 'i', 'n', 'd', '3', '2', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 43,	/* OBTN32 */
+/* 04270 */ HB_P_LINEOFFSET, 153,	/* 306 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 10,	/* OGR4 */
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHBYTE, 55,	/* 55 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 80,	/* 80 */
+	HB_P_PUSHSTRSHORT, 8,	/* 8 */
+	'R', 'e', 'p', 'l', 'a', 'c', 'e', 0, 
+	HB_P_PUSHBLOCK, 23, 0,	/* 23 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 8,	/* 8 */
+	'R', 'e', 'p', 'l', 'a', 'c', 'e', 0, 
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 28,	/* 28 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'r', 'e', 'p', 'l', 'a', 'c', 'e', '1', '6', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'M', 'O', 'S', 'T', 'L', 'E', 'F', 'T', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 44,	/* OBTN33 */
+/* 04377 */ HB_P_LINEOFFSET, 157,	/* 310 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 10,	/* OGR4 */
+	HB_P_PUSHBYTE, 24,	/* 24 */
+	HB_P_PUSHBYTE, 55,	/* 55 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 65,	/* 65 */
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'G', 'o', ' ', 'T', 'o', 0, 
+	HB_P_PUSHBLOCK, 21, 0,	/* 21 */
+	1, 0,	/* number of local parameters (1) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'G', 'o', ' ', 'T', 'o', 0, 
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 25,	/* 25 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'g', 'o', 't', 'o', '1', '6', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'M', 'O', 'S', 'T', 'L', 'E', 'F', 'T', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 45,	/* OBTN34 */
+/* 04477 */ HB_P_LINEOFFSET, 160,	/* 313 */
+	HB_P_MESSAGE, 66, 0,	/* ADDBUTTON */
+	HB_P_PUSHLOCALNEAR, 10,	/* OGR4 */
+	HB_P_PUSHBYTE, 46,	/* 46 */
+	HB_P_PUSHBYTE, 55,	/* 55 */
+	HB_P_PUSHBYTE, 20,	/* 20 */
+	HB_P_PUSHBYTE, 70,	/* 70 */
+	HB_P_PUSHSTRSHORT, 7,	/* 7 */
+	'S', 'e', 'l', 'e', 'c', 't', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'O', 'P', 'U', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 27,	/* 27 */
+	'.', '.', 92, '.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 's', 'e', 'l', 'e', 'c', 't', '1', '6', '.', 'B', 'M', 'P', 0, 
+	HB_P_PUSHNIL,
+	HB_P_TRUE,
+	HB_P_PUSHSTRSHORT, 9,	/* 9 */
+	'M', 'O', 'S', 'T', 'L', 'E', 'F', 'T', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 22,
+	HB_P_POPLOCALNEAR, 46,	/* OBTN35 */
+/* 04567 */ HB_P_LINEOFFSET, 165,	/* 318 */
+	HB_P_PUSHNIL,
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 04572 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC_STATIC( CHANGESELECT )
+{
+   static const BYTE pcode[] =
+   {
+/* 00000 */ HB_P_BASELINE, 68, 1,	/* 324 */
+	HB_P_PUSHNIL,
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 00006 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC( BACKSTAGE )
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_FRAME, 1, 1,	/* locals, params */
+/* 00003 */ HB_P_BASELINE, 81, 1,	/* 337 */
+	HB_P_MESSAGE, 5, 0,	/* NEW */
+	HB_P_PUSHSYMNEAR, 72,	/* TBACKSTAGE */
+	HB_P_PUSHNIL,
+	HB_P_FUNCTIONSHORT, 0,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_SENDSHORT, 6,
+	HB_P_POPLOCALNEAR, 2,	/* OBACKSTAGE */
+/* 00024 */ HB_P_LINEOFFSET, 4,	/* 341 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'S', 'a', 'v', 'e', 0, 
+	HB_P_PUSHNIL,
+	HB_P_ONE,
+	HB_P_PUSHSYMNEAR, 74,	/* NRGB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_ZERO,
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_PUSHSYMNEAR, 74,	/* NRGB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 1, 0,	/* 1 */
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 32,	/* 32 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'a', 'l', 'p', 'h', 'a', 'b', 'm', 'p', 92, 'b', 's', '_', 's', 'a', 'v', 'e', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00138 */ HB_P_LINEOFFSET, 9,	/* 346 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 8,	/* 8 */
+	'S', 'a', 'v', 'e', ' ', 'A', 's', 0, 
+	HB_P_ZERO,
+	HB_P_ONE,
+	HB_P_PUSHSYMNEAR, 74,	/* NRGB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 242, 0,	/* 242 */
+	HB_P_PUSHBYTE, 96,	/* 96 */
+	HB_P_PUSHBYTE, 96,	/* 96 */
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_PUSHSYMNEAR, 74,	/* NRGB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 195, 0,	/* 195 */
+	HB_P_PUSHBYTE, 37,	/* 37 */
+	HB_P_PUSHBYTE, 37,	/* 37 */
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 1, 0,	/* 1 */
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 34,	/* 34 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'a', 'l', 'p', 'h', 'a', 'b', 'm', 'p', 92, 'b', 's', '_', 's', 'a', 'v', 'e', 'a', 's', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHLONG, 255, 255, 255, 0, 	/* 16777215 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00259 */ HB_P_LINEOFFSET, 12,	/* 349 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'O', 'p', 'e', 'n', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 32,	/* 32 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'a', 'l', 'p', 'h', 'a', 'b', 'm', 'p', 92, 'b', 's', '_', 'o', 'p', 'e', 'n', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00341 */ HB_P_LINEOFFSET, 15,	/* 352 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'C', 'l', 'o', 's', 'e', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 33,	/* 33 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'a', 'l', 'p', 'h', 'a', 'b', 'm', 'p', 92, 'b', 's', '_', 'c', 'l', 'o', 's', 'e', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00425 */ HB_P_LINEOFFSET, 19,	/* 356 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 12,	/* 12 */
+	'I', 'n', 'f', 'o', 'r', 'm', 'a', 't', 'i', 'o', 'n', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00482 */ HB_P_LINEOFFSET, 21,	/* 358 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 4,	/* 4 */
+	'N', 'e', 'w', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00529 */ HB_P_LINEOFFSET, 23,	/* 360 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 6,	/* 6 */
+	'P', 'r', 'i', 'n', 't', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00578 */ HB_P_LINEOFFSET, 26,	/* 363 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 12,	/* 12 */
+	'S', 'a', 'v', 'e', ' ', '/', ' ', 'S', 'e', 'n', 'd', 0, 
+	HB_P_PUSHNIL,
+	HB_P_ONE,
+	HB_P_PUSHSYMNEAR, 74,	/* NRGB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_ZERO,
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_PUSHSYMNEAR, 74,	/* NRGB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_PUSHINT, 255, 0,	/* 255 */
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_ARRAYGEN, 3, 0,	/* 3 */
+	HB_P_ARRAYGEN, 1, 0,	/* 1 */
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00665 */ HB_P_LINEOFFSET, 29,	/* 366 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'H', 'e', 'l', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_ONE,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSYMNEAR, 74,	/* NRGB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 242, 0,	/* 242 */
+	HB_P_PUSHBYTE, 96,	/* 96 */
+	HB_P_PUSHBYTE, 96,	/* 96 */
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_PUSHSYMNEAR, 74,	/* NRGB */
+	HB_P_PUSHNIL,
+	HB_P_PUSHINT, 195, 0,	/* 195 */
+	HB_P_PUSHBYTE, 37,	/* 37 */
+	HB_P_PUSHBYTE, 37,	/* 37 */
+	HB_P_FUNCTIONSHORT, 3,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00735 */ HB_P_LINEOFFSET, 32,	/* 369 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 7,	/* 7 */
+	'O', 'p', 't', 'i', 'o', 'n', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 35,	/* 35 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'a', 'l', 'p', 'h', 'a', 'b', 'm', 'p', 92, 'b', 's', '_', 'o', 'p', 't', 'i', 'o', 'n', 's', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 20, 0,	/* 20 */
+	3, 0,	/* number of local parameters (3) */
+	0, 0,	/* number of local variables (0) */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 75, 0,	/* CPROMPT */
+	HB_P_PUSHLOCALNEAR, 2,	/* codeblockvar2 */
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00822 */ HB_P_LINEOFFSET, 35,	/* 372 */
+	HB_P_MESSAGE, 73, 0,	/* ADDOPTION */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_PUSHSTRSHORT, 5,	/* 5 */
+	'E', 'x', 'i', 't', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBYTE, 2,	/* 2 */
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHSTRSHORT, 32,	/* 32 */
+	'.', '.', 92, 'b', 'i', 't', 'm', 'a', 'p', 's', 92, 'a', 'l', 'p', 'h', 'a', 'b', 'm', 'p', 92, 'b', 's', '_', 'e', 'x', 'i', 't', '.', 'b', 'm', 'p', 0, 
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHNIL,
+	HB_P_PUSHBLOCK, 27, 0,	/* 27 */
+	3, 0,	/* number of local parameters (3) */
+	1, 0,	/* number of local variables (1) */
+	1, 0,	/* ORBAR */
+	HB_P_PUSHSYMNEAR, 15,	/* MSGINFO */
+	HB_P_PUSHNIL,
+	HB_P_MESSAGE, 35, 0,	/* END */
+	HB_P_MESSAGE, 42, 0,	/* OWND */
+	HB_P_PUSHLOCALNEAR, 255,	/* localvar1 */
+	HB_P_SENDSHORT, 0,
+	HB_P_SENDSHORT, 0,
+	HB_P_FUNCTIONSHORT, 1,
+	HB_P_ENDBLOCK,
+	HB_P_SENDSHORT, 13,
+	HB_P_POP,
+/* 00911 */ HB_P_LINEOFFSET, 40,	/* 377 */
+	HB_P_MESSAGE, 76, 0,	/* SETBACKSTAGE */
+	HB_P_PUSHLOCALNEAR, 1,	/* ORBAR */
+	HB_P_PUSHLOCALNEAR, 2,	/* OBACKSTAGE */
+	HB_P_SENDSHORT, 1,
+	HB_P_POP,
+/* 00923 */ HB_P_LINEOFFSET, 43,	/* 380 */
+	HB_P_PUSHNIL,
+	HB_P_RETVALUE,
+	HB_P_ENDPROC
+/* 00928 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
+HB_FUNC_INITSTATICS()
+{
+   static const BYTE pcode[] =
+   {
+	HB_P_STATICS, 77, 0, 2, 0,	/* symbol (_INITSTATICS), 2 statics */
+	HB_P_SFRAME, 77, 0,	/* symbol (_INITSTATICS) */
+	HB_P_ARRAYGEN, 0, 0,	/* 0 */
+	HB_P_POPSTATIC, 1, 0,	/* AFWSTACK */
+	HB_P_PUSHNIL,
+	HB_P_POPSTATIC, 2, 0,	/* _FWHTMP_ */
+	HB_P_ENDPROC
+/* 00019 */
+   };
+
+   hb_vmExecute( pcode, symbols );
+}
+
